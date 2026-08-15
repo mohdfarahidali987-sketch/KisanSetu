@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  FARMER
+  MILL
+  KOLHU
+  TRANSPORTER
+  ADMIN
+}
+
+enum CropType {
+  SUGARCANE
+  TOMATO
+  POTATO
+  ONION
+  OTHER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  password  String
+  role      UserRole
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  farmer      Farmer?
+  mill        Mill?
+  kolhu       Kolhu?
+  transporter Transporter?
+}
+
+model Farmer {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+
+  farms     Farm[]
+  crops     Crop[]
+  slips SugarcaneSlip[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Farm {
+  id        String   @id @default(cuid())
+  farmerId  String
+  farmer    Farmer   @relation(fields: [farmerId], references: [id])
+
+  name      String
+  village   String
+  district  String
+  state     String
+
+  latitude  Float?
+  longitude Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Crop {
+  id        String   @id @default(cuid())
+  farmerId  String
+  farmer    Farmer   @relation(fields: [farmerId], references: [id])
+
+  type      CropType
+  quantity  Float
+  unit      String   @default("quintal")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Mill {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+
+  name      String
+  village   String
+  district  String
+  state     String
+
+  latitude  Float?
+  longitude Float?
+
+  rates     MillRate[]
+  slips SugarcaneSlip[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MillRate {
+  id               String   @id @default(cuid())
+  millId            String
+  mill              Mill    @relation(fields: [millId], references: [id])
+
+  crop              CropType
+  pricePerQuintal   Float
+  transportRateKm   Float
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Kolhu {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+
+  name      String
+  village   String
+  district  String
+  state     String
+
+  latitude  Float?
+  longitude Float?
+
+  rates     KolhuRate[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model KolhuRate {
+  id               String   @id @default(cuid())
+  kolhuId          String
+  kolhu             Kolhu    @relation(fields: [kolhuId], references: [id])
+
+  crop              CropType
+  pricePerQuintal   Float
+  transportRateKm   Float
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([kolhuId, crop])
+}
+
+model Transporter {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+
+  vehicleType String
+  capacity   Float
+  ratePerKm  Float
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+   
+}
+
+enum SlipStatus {
+  GENERATED
+  SCHEDULED
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+model SugarcaneSlip {
+  id              String     @id @default(cuid())
+
+  farmerId        String
+  farmer          Farmer     @relation(fields: [farmerId], references: [id])
+
+  millId          String
+  mill            Mill       @relation(fields: [millId], references: [id])
+
+  slipNumber      String     @unique
+
+  slipDate        DateTime
+
+  quantity        Float
+
+  pricePerQuintal Float
+
+  expectedAmount  Float
+
+  status          SlipStatus @default(GENERATED)
+  payment Payment?
+
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+
+  slipId        String        @unique
+  slip          SugarcaneSlip @relation(fields: [slipId], references: [id])
+
+  amount        Float
+  dueDate       DateTime
+
+  paidDate      DateTime?
+  status        PaymentStatus @default(PENDING)
+
+  transactionId String?
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
