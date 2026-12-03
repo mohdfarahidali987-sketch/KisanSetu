@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { prisma } from "../config/prisma.js";
 
 interface CreateSlipInput {
@@ -6,17 +7,16 @@ interface CreateSlipInput {
   quantity: number;
   pricePerQuintal: number;
   slipDate: Date;
-  status?:
-    | "GENERATED"
-    | "SCHEDULED"
-    | "DELIVERED"
-    | "COMPLETED"
-    | "CANCELLED";
+  status?: "GENERATED" | "SCHEDULED";
 }
 
-export const getFarmerSlips = async (
-  farmerId: string
-) => {
+const buildSlipNumber = (date: Date): string => {
+  const yyyymmdd = date.toISOString().slice(0, 10).replace(/-/g, "");
+  const suffix = crypto.randomBytes(3).toString("hex").toUpperCase();
+  return `KS-${yyyymmdd}-${suffix}`;
+};
+
+export const getFarmerSlips = async (farmerId: string) => {
   return prisma.sugarcaneSlip.findMany({
     where: {
       farmerId,
@@ -37,36 +37,24 @@ export const getFarmerSlips = async (
   });
 };
 
-export const createSugarcaneSlip = async (
-  data: CreateSlipInput
-) => {
-  const expectedAmount =
-    data.quantity *
-    data.pricePerQuintal;
+export const createSugarcaneSlip = async (data: CreateSlipInput) => {
+  const expectedAmount = Number(
+    (data.quantity * data.pricePerQuintal).toFixed(2)
+  );
 
-  const slipNumber =
-    `KS-${Date.now()}`;
+  const slipNumber = buildSlipNumber(data.slipDate);
 
   return prisma.sugarcaneSlip.create({
     data: {
       farmerId: data.farmerId,
       millId: data.millId,
-
       slipNumber,
-
       slipDate: data.slipDate,
-
       quantity: data.quantity,
-
-      pricePerQuintal:
-        data.pricePerQuintal,
-
+      pricePerQuintal: data.pricePerQuintal,
       expectedAmount,
-
-      status:
-        data.status ?? "GENERATED",
+      status: data.status ?? "GENERATED",
     },
-
     include: {
       mill: {
         select: {

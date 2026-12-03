@@ -1,182 +1,172 @@
-import { Response } from "express";
+import { Response, NextFunction } from "express";
 import { z } from "zod";
-
 import { AuthRequest } from "../middleware/auth.middleware.js";
 import { prisma } from "../config/prisma.js";
-
+import { UserRole } from "../generated/prisma/client.js";
 import {
   getFarmerSlips,
   createSugarcaneSlip,
 } from "../services/slip.servise.js";
+import { AppError } from "../utils/errors.js";
+import {
+  trimmedString,
+  validDateStringSchema,
+} from "../utils/validation.js";
 
 const createSlipSchema = z.object({
-  farmerId: z.string().min(1),
-
-  millId: z.string().min(1),
-
-  quantity: z
-    .number()
-    .positive(),
-
-  pricePerQuintal: z
-    .number()
-    .positive(),
-
-  slipDate: z
-    .string()
-    .min(1),
-
-  status: z
-    .enum([
-      "GENERATED",
-      "SCHEDULED",
-      "DELIVERED",
-      "COMPLETED",
-      "CANCELLED",
-    ])
-    .optional(),
+  farmerId: trimmedString(1, 100),
+  millId: trimmedString(1, 100).optional(),
+  quantity: z.number().finite().positive().max(100000),
+  pricePerQuintal: z.number().finite().positive().max(100000).optional(),
+  slipDate: validDateStringSchema,
+  status: z.enum(["GENERATED", "SCHEDULED"]).optional(),
 });
-
-// =====================================
-// GET FARMER SLIPS
-// =====================================
 
 export const getMySlips = async (
   req: AuthRequest,
-  res: Response
+  res: Response,
+  next: NextFunction
 ) => {
   try {
-    const userId =
-      req.user!.userId;
+    const userId = req.user!.userId;
 
-    const farmer =
-      await prisma.farmer.findUnique({
-        where: {
-          userId,
-        },
-      });
+    const farmer = await prisma.farmer.findUnique({
+      where: {
+        userId,
+      },
+    });
 
     if (!farmer) {
-      return res.status(404).json({
-        success: false,
-        message:
-          "Farmer profile not found",
-      });
+      throw new AppError("Farmer profile not found", 404);
     }
 
-    const slips =
-      await getFarmerSlips(
-        farmer.id
-      );
+    const slips = await getFarmerSlips(farmer.id);
 
     return res.status(200).json({
       success: true,
-      message:
-        "Slips fetched successfully",
+      message: "Slips fetched successfully",
       data: slips,
     });
   } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message:
-        "Failed to fetch slips",
-    });
+    return next(error);
   }
 };
 
-// =====================================
-// CREATE SLIP
-// =====================================
-
 export const createSlip = async (
   req: AuthRequest,
-  res: Response
+  res: Response,
+  next: NextFunction
 ) => {
   try {
-    const data =
-      createSlipSchema.parse(
-        req.body
-      );
+    const data = createSlipSchema.parse(req.body);
+    const requester = req.user!;
 
-    // Verify farmer exists
-    const farmer =
-      await prisma.farmer.findUnique({
-        where: {
-          id: data.farmerId,
+    let targetMillId: string;
+    let officialPricePerQuintal: number;
+
+    if (requester.role === UserRole.MILL) {
+      const ownMill = await prisma.mill.findUnique({
+        where: { userId: requester.userId },
+        include: {
+          rates: {
+            where: { crop: "SUGARCANE" },
+            orderBy: { updatedAt: "desc" },
+            take: 1,
+          },
         },
       });
+
+      if (!ownMill) {
+        throw new AppError("Mill profile not found", 404);
+      }
+
+      if (data.millId && data.millId !== ownMill.id) {
+        throw new AppError(
+          "You can only create slips for your own mill",
+          403
+        );
+      }
+
+      const activeRate = ownMill.rates[0];
+      if (!activeRate) {
+        throw new AppError(
+          "Please configure your sugarcane rate before generating a slip",
+          400
+        );
+      }
+
+      if (
+        data.pricePerQuintal !== undefined &&
+        Math.abs(data.pricePerQuintal - activeRate.pricePerQuintal) > 0.001
+      ) {
+        throw new AppError(
+          "Price per quintal does not match your mill's active sugarcane rate",
+          400
+        );
+      }
+
+      targetMillId = ownMill.id;
+      officialPricePerQuintal = activeRate.pricePerQuintal;
+    } else {
+      if (!data.millId) {
+        throw new AppError("millId is required", 400);
+      }
+
+      const targetMill = await prisma.mill.findUnique({
+        where: { id: data.millId },
+        include: {
+          rates: {
+            where: { crop: "SUGARCANE" },
+            orderBy: { updatedAt: "desc" },
+            take: 1,
+          },
+        },
+      });
+
+      if (!targetMill) {
+        throw new AppError("Mill not found", 404);
+      }
+
+      const activeRate = targetMill.rates[0];
+      const resolvedPrice =
+        data.pricePerQuintal ?? activeRate?.pricePerQuintal;
+
+      if (!resolvedPrice) {
+        throw new AppError(
+          "Mill does not have an active sugarcane rate and no pricePerQuintal was provided",
+          400
+        );
+      }
+
+      targetMillId = targetMill.id;
+      officialPricePerQuintal = resolvedPrice;
+    }
+
+    const farmer = await prisma.farmer.findUnique({
+      where: {
+        id: data.farmerId,
+      },
+    });
 
     if (!farmer) {
-      return res.status(404).json({
-        success: false,
-        message:
-          "Farmer not found",
-      });
+      throw new AppError("Farmer not found", 404);
     }
 
-    // Verify mill exists
-    const mill =
-      await prisma.mill.findUnique({
-        where: {
-          id: data.millId,
-        },
-      });
-
-    if (!mill) {
-      return res.status(404).json({
-        success: false,
-        message:
-          "Mill not found",
-      });
-    }
-
-    const slip =
-      await createSugarcaneSlip({
-        farmerId:
-          data.farmerId,
-
-        millId:
-          data.millId,
-
-        quantity:
-          data.quantity,
-
-        pricePerQuintal:
-          data.pricePerQuintal,
-
-        slipDate:
-          new Date(data.slipDate),
-
-        status:
-          data.status,
-      });
+    const slip = await createSugarcaneSlip({
+      farmerId: data.farmerId,
+      millId: targetMillId,
+      quantity: data.quantity,
+      pricePerQuintal: officialPricePerQuintal,
+      slipDate: new Date(data.slipDate),
+      status: data.status,
+    });
 
     return res.status(201).json({
       success: true,
-      message:
-        "Sugarcane slip created successfully",
+      message: "Sugarcane slip created successfully",
       data: slip,
     });
   } catch (error) {
-    console.error(error);
-
-    if (
-      error instanceof z.ZodError
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Invalid slip data",
-        errors: error.issues,
-      });
-    }
-
-    return res.status(500).json({
-      success: false,
-      message:
-        "Failed to create slip",
-    });
+    return next(error);
   }
 };

@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma.js";
+import { AppError } from "../utils/errors.js";
 
 export const getMyMill = async (
   userId: string
@@ -32,7 +33,7 @@ export const updateSugarcaneRate = async (
   });
 
   if (!mill) {
-    throw new Error("Mill profile not found");
+    throw new AppError("Mill profile not found", 404);
   }
 
   const existingRate =

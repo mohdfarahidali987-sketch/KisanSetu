@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import axios from "axios";
 
 interface MillRate {
   id: string;
@@ -69,60 +70,55 @@ export default function MillDashboard() {
   // =====================================
 
   const fetchMillProfile = async () => {
-    try {
+    const loadMillProfile = async () => {
       if (!token) {
         navigate("/login");
         return;
       }
 
-      setLoading(true);
-      setError("");
+      try {
+        const response = await api.get(
+          "/mills/profile",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
-      const response = await api.get(
-        "/mills/profile",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+        const data = response.data.data;
+        setMill(data);
+
+        if (data.rates && data.rates.length > 0) {
+          const rate = data.rates[0];
+          setPricePerQuintal(String(rate.pricePerQuintal));
+          setTransportRateKm(String(rate.transportRateKm));
         }
-      );
+      } catch (loadError: unknown) {
+        console.error(loadError);
 
-      const data = response.data.data;
+        if (
+          axios.isAxiosError(loadError) &&
+          (loadError.response?.status === 401 ||
+            loadError.response?.status === 403)
+        ) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          navigate("/login");
+          return;
+        }
 
-      setMill(data);
-
-      if (
-        data.rates &&
-        data.rates.length > 0
-      ) {
-        const rate = data.rates[0];
-
-        setPricePerQuintal(
-          String(rate.pricePerQuintal)
+        setError(
+          axios.isAxiosError<{ message?: string }>(loadError)
+            ? loadError.response?.data?.message || "Failed to load mill profile"
+            : "Failed to load mill profile"
         );
-
-        setTransportRateKm(
-          String(rate.transportRateKm)
-        );
+      } finally {
+        setLoading(false);
       }
-    } catch (error: any) {
-      console.error(error);
+    };
 
-      if (
-        error.response?.status === 401 ||
-        error.response?.status === 403
-      ) {
-        handleLogout();
-        return;
-      }
-
-      setError(
-        error.response?.data?.message ||
-          "Failed to load mill profile"
-      );
-    } finally {
-      setLoading(false);
-    }
+    void loadMillProfile();
   };
 
   // =====================================
@@ -174,12 +170,13 @@ export default function MillDashboard() {
       );
 
       await fetchMillProfile();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
 
       setError(
-        error.response?.data?.message ||
-          "Failed to update rate"
+        axios.isAxiosError<{ message?: string }>(error)
+          ? error.response?.data?.message || "Failed to update rate"
+          : "Failed to update rate"
       );
     } finally {
       setUpdating(false);
@@ -260,12 +257,13 @@ export default function MillDashboard() {
       // Clear form
       setFarmerId("");
       setQuantity("");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
 
       setError(
-        error.response?.data?.message ||
-          "Failed to create sugarcane Parchi"
+        axios.isAxiosError<{ message?: string }>(error)
+          ? error.response?.data?.message || "Failed to create sugarcane Parchi"
+          : "Failed to create sugarcane Parchi"
       );
     } finally {
       setCreatingSlip(false);
@@ -292,8 +290,56 @@ export default function MillDashboard() {
   // =====================================
 
   useEffect(() => {
-    fetchMillProfile();
-  }, []);
+    const loadMillProfile = async () => {
+      if (!token) {
+        navigate("/login");
+        return;
+      }
+
+      try {
+        const response = await api.get(
+          "/mills/profile",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = response.data.data;
+        setMill(data);
+
+        if (data.rates && data.rates.length > 0) {
+          const rate = data.rates[0];
+          setPricePerQuintal(String(rate.pricePerQuintal));
+          setTransportRateKm(String(rate.transportRateKm));
+        }
+      } catch (loadError: unknown) {
+        console.error(loadError);
+
+        if (
+          axios.isAxiosError(loadError) &&
+          (loadError.response?.status === 401 ||
+            loadError.response?.status === 403)
+        ) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          navigate("/login");
+          return;
+        }
+
+        setError(
+          axios.isAxiosError<{ message?: string }>(loadError)
+            ? loadError.response?.data?.message || "Failed to load mill profile"
+            : "Failed to load mill profile"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void loadMillProfile();
+  }, [navigate, token]);
 
   // =====================================
   // LOADING

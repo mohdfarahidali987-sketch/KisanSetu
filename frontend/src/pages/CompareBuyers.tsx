@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getApiErrorMessage } from "../utils/error";
 
 interface Buyer {
   buyerType: "MILL" | "KOLHU";
@@ -67,12 +68,11 @@ export default function CompareBuyers() {
       );
 
       setBuyers(result);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
 
       setError(
-        error.response?.data?.message ||
-          "Unable to compare buyers"
+        getApiErrorMessage(error, "Unable to compare buyers")
       );
     } finally {
       setLoading(false);

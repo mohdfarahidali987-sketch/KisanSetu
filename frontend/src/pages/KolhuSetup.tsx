@@ -65,11 +65,19 @@ export default function KolhuSetup() {
       // Profile successfully created
       navigate("/kolhu-dashboard");
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
 
+      const apiError = error as {
+        response?: {
+          data?: {
+            message?: string;
+          };
+        };
+      };
+
       setError(
-        error.response?.data?.message ||
+        apiError.response?.data?.message ||
           "Failed to create Kolhu profile"
       );
     } finally {

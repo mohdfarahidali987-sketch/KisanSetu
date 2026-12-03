@@ -1,20 +1,43 @@
 import jwt from "jsonwebtoken";
+import { env } from "../config/env.js";
+import { UserRole } from "../generated/prisma/client.js";
 
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-  throw new Error("JWT_SECRET is not defined");
+export interface JwtPayloadData {
+  userId: string;
+  role: UserRole;
 }
 
-export const generateToken = (userId: string, role: string) => {
+const VALID_ROLES = new Set<string>(Object.values(UserRole));
+
+export const generateToken = (userId: string, role: UserRole): string => {
   return jwt.sign(
     {
       userId,
       role,
     },
-    JWT_SECRET,
+    env.JWT_SECRET,
     {
-      expiresIn: "7d",
+      expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"],
     }
   );
+};
+
+export const verifyToken = (token: string): JwtPayloadData => {
+  const decoded = jwt.verify(token, env.JWT_SECRET);
+
+  if (
+    typeof decoded !== "object" ||
+    decoded === null ||
+    typeof decoded.userId !== "string" ||
+    decoded.userId.length === 0 ||
+    typeof decoded.role !== "string" ||
+    !VALID_ROLES.has(decoded.role)
+  ) {
+    throw new Error("Invalid token payload");
+  }
+
+  return {
+    userId: decoded.userId,
+    role: decoded.role as UserRole,
+  };
 };

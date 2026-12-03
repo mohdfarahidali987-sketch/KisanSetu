@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getApiErrorMessage } from "../utils/error";
 
 interface Mill {
   id: string;
@@ -64,12 +65,11 @@ export default function Slips() {
         setSlips(
           response.data.data || []
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
 
         setError(
-          err.response?.data?.message ||
-            "Failed to load your slips"
+          getApiErrorMessage(err, "Failed to load your slips")
         );
       } finally {
         setLoading(false);

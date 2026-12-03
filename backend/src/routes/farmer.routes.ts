@@ -5,10 +5,12 @@ import {
   createCrop,
 } from "../controllers/farmer.controller.js";
 import { authenticate } from "../middleware/auth.middleware.js";
+import { requireRole } from "../middleware/role.middleware.js";
+import { UserRole } from "../generated/prisma/client.js";
 
 const router = Router();
 
-router.use(authenticate);
+router.use(authenticate, requireRole(UserRole.FARMER));
 
 router.get("/profile", getProfile);
 

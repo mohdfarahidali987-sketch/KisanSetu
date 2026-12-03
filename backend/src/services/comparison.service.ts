@@ -1,5 +1,6 @@
 import { prisma } from "../config/prisma.js";
 import { calculateDistance } from "../utils/distance.js";
+import { AppError } from "../utils/errors.js";
 
 interface ComparisonResult {
   buyerType: "MILL" | "KOLHU";
@@ -39,8 +40,9 @@ export const compareBuyers = async (
     !farmer ||
     farmer.farms.length === 0
   ) {
-    throw new Error(
-      "Farmer does not have a farm"
+    throw new AppError(
+      "Farmer does not have a farm",
+      400
     );
   }
 
@@ -51,8 +53,9 @@ export const compareBuyers = async (
     farm.latitude === null ||
     farm.longitude === null
   ) {
-    throw new Error(
-      "Farm location is required for comparison"
+    throw new AppError(
+      "Farm location is required for comparison",
+      400
     );
   }
 

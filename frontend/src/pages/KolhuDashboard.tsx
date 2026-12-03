@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import {
+  getApiErrorMessage,
+  getApiErrorStatus,
+} from "../utils/error";
 
 interface KolhuRate {
   id: string;
@@ -91,12 +95,12 @@ export default function KolhuDashboard() {
         );
       }
 
-    } catch (err: any) {
+    } catch (err: unknown) {
 
       console.error(err);
 
       if (
-        err.response?.status === 401
+        getApiErrorStatus(err) === 401
       ) {
         localStorage.removeItem(
           "token"
@@ -112,8 +116,7 @@ export default function KolhuDashboard() {
       }
 
       setError(
-        err.response?.data?.message ||
-          "Failed to load Kolhu profile"
+        getApiErrorMessage(err, "Failed to load Kolhu profile")
       );
 
     } finally {
@@ -168,11 +171,11 @@ export default function KolhuDashboard() {
         );
       }
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
 
       if (
-        err.response?.status === 401
+        getApiErrorStatus(err) === 401
       ) {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -182,8 +185,7 @@ export default function KolhuDashboard() {
       }
 
       setError(
-        err.response?.data?.message ||
-          "Failed to load Kolhu profile"
+        getApiErrorMessage(err, "Failed to load Kolhu profile")
       );
 
     } finally {
@@ -246,13 +248,12 @@ export default function KolhuDashboard() {
       // Refresh profile
       await fetchKolhu();
 
-    } catch (err: any) {
+    } catch (err: unknown) {
 
       console.error(err);
 
       setError(
-        err.response?.data?.message ||
-          "Failed to update rate"
+        getApiErrorMessage(err, "Failed to update rate")
       );
 
     } finally {

@@ -1,20 +1,16 @@
 import { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
-
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-  throw new Error("JWT_SECRET is not defined");
-}
+import { prisma } from "../config/prisma.js";
+import { UserRole } from "../generated/prisma/client.js";
+import { verifyToken } from "../utils/jwt.js";
 
 export interface AuthRequest extends Request {
   user?: {
     userId: string;
-    role: string;
+    role: UserRole;
   };
 }
 
-export const authenticate = (
+export const authenticate = async (
   req: AuthRequest,
   res: Response,
   next: NextFunction
@@ -29,23 +25,35 @@ export const authenticate = (
       });
     }
 
-    const token = authHeader.split(" ")[1];
+    const token = authHeader.slice(7).trim();
 
-    const decoded = jwt.verify(token, JWT_SECRET);
-
-    if (typeof decoded === "string") {
+    if (!token) {
       return res.status(401).json({
         success: false,
-        message: "Invalid token",
+        message: "Authentication required",
+      });
+    }
+
+    const payload = verifyToken(token);
+
+    const user = await prisma.user.findUnique({
+      where: { id: payload.userId },
+      select: { id: true, role: true },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired token",
       });
     }
 
     req.user = {
-      userId: decoded.userId as string,
-      role: decoded.role as string,
+      userId: user.id,
+      role: user.role,
     };
 
-    next();
+    return next();
   } catch {
     return res.status(401).json({
       success: false,

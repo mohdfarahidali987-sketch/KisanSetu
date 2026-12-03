@@ -1,36 +1,25 @@
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import { z } from "zod";
-
 import {
   registerUser,
   loginUser,
 } from "../services/auth.service.js";
+import { phoneSchema, trimmedString } from "../utils/validation.js";
 
 const registerSchema = z.object({
-  name: z.string().min(2),
-
-  phone: z
-    .string()
-    .regex(/^[0-9]{10}$/),
-
-  password: z
-    .string()
-    .min(6),
-
-  role: z.enum([
-    "FARMER",
-    "MILL",
-    "KOLHU",
-  ]),
+  name: trimmedString(2, 80),
+  phone: phoneSchema,
+  password: z.string().min(6).max(128),
+  role: z.enum(["FARMER", "MILL", "KOLHU"]),
 });
 
 export const register = async (
   req: Request,
-  res: Response
+  res: Response,
+  next: NextFunction
 ) => {
   try {
-    const result =
-      registerSchema.parse(req.body);
+    const result = registerSchema.parse(req.body);
 
     const user = await registerUser(
       result.name,
@@ -41,53 +30,28 @@ export const register = async (
 
     return res.status(201).json({
       success: true,
-      message:
-        `${result.role} registered successfully`,
+      message: `${result.role} registered successfully`,
       data: user,
     });
   } catch (error) {
-    console.error(error);
-
-    if (error instanceof z.ZodError) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid input",
-        errors: error.issues,
-      });
-    }
-
-    return res.status(400).json({
-      success: false,
-      message:
-        error instanceof Error
-          ? error.message
-          : "Registration failed",
-    });
+    return next(error);
   }
 };
 
 const loginSchema = z.object({
-  phone: z
-    .string()
-    .regex(/^[0-9]{10}$/),
-
-  password: z
-    .string()
-    .min(6),
+  phone: phoneSchema,
+  password: z.string().min(6).max(128),
 });
 
 export const login = async (
   req: Request,
-  res: Response
+  res: Response,
+  next: NextFunction
 ) => {
   try {
-    const result =
-      loginSchema.parse(req.body);
+    const result = loginSchema.parse(req.body);
 
-    const user = await loginUser(
-      result.phone,
-      result.password
-    );
+    const user = await loginUser(result.phone, result.password);
 
     return res.status(200).json({
       success: true,
@@ -95,22 +59,6 @@ export const login = async (
       data: user,
     });
   } catch (error) {
-    console.error(error);
-
-    if (error instanceof z.ZodError) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid input",
-        errors: error.issues,
-      });
-    }
-
-    return res.status(401).json({
-      success: false,
-      message:
-        error instanceof Error
-          ? error.message
-          : "Login failed",
-    });
+    return next(error);
   }
 };

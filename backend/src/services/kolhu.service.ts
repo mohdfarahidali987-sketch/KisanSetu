@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma.js";
+import { AppError } from "../utils/errors.js";
 
 export const getMyKolhu = async (
   userId: string
@@ -30,8 +31,9 @@ export const getMyKolhu = async (
     });
 
   if (!kolhu) {
-    throw new Error(
-      "Kolhu profile not found"
+    throw new AppError(
+      "Kolhu profile not found",
+      404
     );
   }
 
@@ -53,8 +55,9 @@ export const updateSugarcaneRate =
       });
 
     if (!kolhu) {
-      throw new Error(
-        "Kolhu profile not found"
+      throw new AppError(
+        "Kolhu profile not found",
+        404
       );
     }
 
@@ -98,8 +101,9 @@ export const updateSugarcaneRate =
     });
 
   if (existingKolhu) {
-    throw new Error(
-      "Kolhu profile already exists"
+    throw new AppError(
+      "Kolhu profile already exists",
+      400
     );
   }
 

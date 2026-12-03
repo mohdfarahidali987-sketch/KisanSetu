@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../config/prisma.js";
 import { generateToken } from "../utils/jwt.js";
+import { AppError } from "../utils/errors.js";
 import {
   UserRole,
 } from "../generated/prisma/client.js";
@@ -15,7 +16,6 @@ export const registerUser = async (
   password: string,
   role: UserRole
 ) => {
-
   // -----------------------------------
   // CHECK EXISTING USER
   // -----------------------------------
@@ -28,8 +28,9 @@ export const registerUser = async (
     });
 
   if (existingUser) {
-    throw new Error(
-      "User with this phone already exists"
+    throw new AppError(
+      "User with this phone already exists",
+      409
     );
   }
 
@@ -128,8 +129,9 @@ export const loginUser = async (
     });
 
   if (!user) {
-    throw new Error(
-      "Invalid phone number or password"
+    throw new AppError(
+      "Invalid phone number or password",
+      401
     );
   }
 
@@ -144,8 +146,9 @@ export const loginUser = async (
     );
 
   if (!passwordMatch) {
-    throw new Error(
-      "Invalid phone number or password"
+    throw new AppError(
+      "Invalid phone number or password",
+      401
     );
   }
 

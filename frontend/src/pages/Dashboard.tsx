@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import {
+  getApiErrorMessage,
+  getApiErrorStatus,
+} from "../utils/error";
 
 interface DashboardCardProps {
   icon: string;
@@ -184,14 +188,14 @@ const fetchDashboardData = async (
       fetchedSlips
     );
 
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error(
       "Dashboard error:",
       err
     );
 
     if (
-      err.response?.status === 401
+      getApiErrorStatus(err) === 401
     ) {
       localStorage.removeItem(
         "token"
@@ -207,8 +211,7 @@ const fetchDashboardData = async (
     }
 
     setError(
-      err.response?.data?.message ||
-        "Unable to load dashboard data"
+      getApiErrorMessage(err, "Unable to load dashboard data")
     );
   } finally {
     setRefreshing(false);
@@ -279,7 +282,7 @@ useEffect(() => {
         fetchedSlips
       );
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (cancelled) {
         return;
       }
@@ -290,7 +293,7 @@ useEffect(() => {
       );
 
       if (
-        err.response?.status === 401
+        getApiErrorStatus(err) === 401
       ) {
         localStorage.removeItem(
           "token"
@@ -306,8 +309,7 @@ useEffect(() => {
       }
 
       setError(
-        err.response?.data?.message ||
-          "Unable to load dashboard data"
+        getApiErrorMessage(err, "Unable to load dashboard data")
       );
 
     } finally {

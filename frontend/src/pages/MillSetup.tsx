@@ -61,13 +61,24 @@ export default function MillSetup() {
       // Profile successfully created
       navigate("/mill-dashboard");
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
 
-      setError(
-        err.response?.data?.message ||
-          "Failed to create mill profile"
-      );
+      const message =
+        typeof err === "object" &&
+        err !== null &&
+        "response" in err &&
+        typeof err.response === "object" &&
+        err.response !== null &&
+        "data" in err.response &&
+        typeof err.response.data === "object" &&
+        err.response.data !== null &&
+        "message" in err.response.data &&
+        typeof err.response.data.message === "string"
+          ? err.response.data.message
+          : "Failed to create mill profile";
+
+      setError(message);
 
     } finally {
       setLoading(false);

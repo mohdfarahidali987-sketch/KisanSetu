@@ -1,6 +1,7 @@
 import { useState, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getApiErrorMessage } from "../utils/error";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -55,11 +56,8 @@ export default function Login() {
         navigate("/dashboard");
       }
 
-    } catch (error: any) {
-      setError(
-        error.response?.data?.message ||
-          "Login failed"
-      );
+    } catch (error: unknown) {
+      setError(getApiErrorMessage(error, "Login failed"));
     } finally {
       setLoading(false);
     }

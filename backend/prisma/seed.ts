@@ -1,4 +1,5 @@
 import "dotenv/config";
+import bcrypt from "bcryptjs";
 import { PrismaClient } from "../src/generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
 
@@ -13,16 +14,22 @@ const prisma = new PrismaClient({
 async function main() {
   console.log("🌾 Seeding KisanSetu database...");
 
+  const rawDemoPassword =
+    process.env.SEED_DEMO_PASSWORD || "demo-password";
+  const hashedPassword = await bcrypt.hash(rawDemoPassword, 10);
+
   // Create users for mills
   const simbhaoliUser = await prisma.user.upsert({
     where: {
       phone: "9000000001",
     },
-    update: {},
+    update: {
+      password: hashedPassword,
+    },
     create: {
       name: "Simbhaoli Sugar Mill",
       phone: "9000000001",
-      password: "demo-password",
+      password: hashedPassword,
       role: "MILL",
     },
   });
@@ -31,11 +38,13 @@ async function main() {
     where: {
       phone: "9000000002",
     },
-    update: {},
+    update: {
+      password: hashedPassword,
+    },
     create: {
       name: "Nanglamal Sugar Mill",
       phone: "9000000002",
-      password: "demo-password",
+      password: hashedPassword,
       role: "MILL",
     },
   });
@@ -44,11 +53,13 @@ async function main() {
     where: {
       phone: "9000000003",
     },
-    update: {},
+    update: {
+      password: hashedPassword,
+    },
     create: {
       name: "Mawana Sugar Mill",
       phone: "9000000003",
-      password: "demo-password",
+      password: hashedPassword,
       role: "MILL",
     },
   });
@@ -152,99 +163,101 @@ async function main() {
   });
 
   const kolhuUser1 = await prisma.user.upsert({
-  where: {
-    phone: "9000000011",
-  },
-  update: {},
-  create: {
-    name: "Sharma Kolhu",
-    phone: "9000000011",
-    password: "demo-password",
-    role: "KOLHU",
-  },
-});
+    where: {
+      phone: "9000000011",
+    },
+    update: {
+      password: hashedPassword,
+    },
+    create: {
+      name: "Sharma Kolhu",
+      phone: "9000000011",
+      password: hashedPassword,
+      role: "KOLHU",
+    },
+  });
 
-const kolhuUser2 = await prisma.user.upsert({
-  where: {
-    phone: "9000000012",
-  },
-  update: {},
-  create: {
-    name: "Kisan Kolhu",
-    phone: "9000000012",
-    password: "demo-password",
-    role: "KOLHU",
-  },
-});
+  const kolhuUser2 = await prisma.user.upsert({
+    where: {
+      phone: "9000000012",
+    },
+    update: {
+      password: hashedPassword,
+    },
+    create: {
+      name: "Kisan Kolhu",
+      phone: "9000000012",
+      password: hashedPassword,
+      role: "KOLHU",
+    },
+  });
 
-const kolhu1 = await prisma.kolhu.upsert({
-  where: {
-    userId: kolhuUser1.id,
-  },
-  update: {},
-  create: {
-    userId: kolhuUser1.id,
-    name: "Sharma Kolhu",
-    village: "Hapur",
-    district: "Hapur",
-    state: "Uttar Pradesh",
-    latitude: 28.75,
-    longitude: 77.78,
-  },
-});
+  const kolhu1 = await prisma.kolhu.upsert({
+    where: {
+      userId: kolhuUser1.id,
+    },
+    update: {},
+    create: {
+      userId: kolhuUser1.id,
+      name: "Sharma Kolhu",
+      village: "Hapur",
+      district: "Hapur",
+      state: "Uttar Pradesh",
+      latitude: 28.75,
+      longitude: 77.78,
+    },
+  });
 
-const kolhu2 = await prisma.kolhu.upsert({
-  where: {
-    userId: kolhuUser2.id,
-  },
-  update: {},
-  create: {
-    userId: kolhuUser2.id,
-    name: "Kisan Kolhu",
-    village: "Simbhaoli",
-    district: "Hapur",
-    state: "Uttar Pradesh",
-    latitude: 28.56,
-    longitude: 78.10,
-  },
-});
+  const kolhu2 = await prisma.kolhu.upsert({
+    where: {
+      userId: kolhuUser2.id,
+    },
+    update: {},
+    create: {
+      userId: kolhuUser2.id,
+      name: "Kisan Kolhu",
+      village: "Simbhaoli",
+      district: "Hapur",
+      state: "Uttar Pradesh",
+      latitude: 28.56,
+      longitude: 78.10,
+    },
+  });
 
-await prisma.kolhuRate.upsert({
-  where: {
-    id: "sharma-kolhu-sugarcane-rate",
-  },
-  update: {
-    pricePerQuintal: 365,
-  },
-  create: {
-    id: "sharma-kolhu-sugarcane-rate",
-    kolhuId: kolhu1.id,
-    crop: "SUGARCANE",
-    pricePerQuintal: 365,
-    transportRateKm: 50,
-  },
-});
+  await prisma.kolhuRate.upsert({
+    where: {
+      id: "sharma-kolhu-sugarcane-rate",
+    },
+    update: {
+      pricePerQuintal: 365,
+    },
+    create: {
+      id: "sharma-kolhu-sugarcane-rate",
+      kolhuId: kolhu1.id,
+      crop: "SUGARCANE",
+      pricePerQuintal: 365,
+      transportRateKm: 50,
+    },
+  });
 
-await prisma.kolhuRate.upsert({
-  where: {
-    id: "kisan-kolhu-sugarcane-rate",
-  },
-  update: {
-    pricePerQuintal: 380,
-  },
-  create: {
-    id: "kisan-kolhu-sugarcane-rate",
-    kolhuId: kolhu2.id,
-    crop: "SUGARCANE",
-    pricePerQuintal: 380,
-    transportRateKm: 50,
-  },
-});
+  await prisma.kolhuRate.upsert({
+    where: {
+      id: "kisan-kolhu-sugarcane-rate",
+    },
+    update: {
+      pricePerQuintal: 380,
+    },
+    create: {
+      id: "kisan-kolhu-sugarcane-rate",
+      kolhuId: kolhu2.id,
+      crop: "SUGARCANE",
+      pricePerQuintal: 380,
+      transportRateKm: 50,
+    },
+  });
 
   console.log("✅ Mills and sugarcane rates seeded successfully!");
 }
-
-
 
 main()
   .catch((error) => {

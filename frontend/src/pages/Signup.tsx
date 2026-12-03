@@ -4,6 +4,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getApiErrorMessage } from "../utils/error";
 
 type Role =
   | "FARMER"
@@ -147,13 +148,12 @@ export default function Signup() {
 
       }
 
-    } catch (err: any) {
+    } catch (err: unknown) {
 
       console.error(err);
 
       setError(
-        err.response?.data?.message ||
-          "Unable to create account."
+        getApiErrorMessage(err, "Unable to create account.")
       );
 
     } finally {

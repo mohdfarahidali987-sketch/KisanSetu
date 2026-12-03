@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma.js";
+import { AppError } from "../utils/errors.js";
 
 export const getFarmerProfile = async (userId: string) => {
   const farmer = await prisma.farmer.findUnique({
@@ -20,7 +21,7 @@ export const getFarmerProfile = async (userId: string) => {
   });
 
   if (!farmer) {
-    throw new Error("Farmer profile not found");
+    throw new AppError("Farmer profile not found", 404);
   }
 
   return farmer;
@@ -44,7 +45,7 @@ export const addFarm = async (
   });
 
   if (!farmer) {
-    throw new Error("Farmer profile not found");
+    throw new AppError("Farmer profile not found", 404);
   }
 
   return prisma.farm.create({
@@ -69,7 +70,7 @@ export const addCrop = async (
   });
 
   if (!farmer) {
-    throw new Error("Farmer profile not found");
+    throw new AppError("Farmer profile not found", 404);
   }
 
   return prisma.crop.create({

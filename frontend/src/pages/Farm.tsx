@@ -5,6 +5,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getApiErrorMessage } from "../utils/error";
 
 interface Farm {
   id: string;
@@ -291,12 +292,11 @@ export default function Farm() {
       setMessage(
         "Farm saved successfully 🌾"
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
 
       setError(
-        err.response?.data?.message ||
-          "Failed to save farm."
+        getApiErrorMessage(err, "Failed to save farm.")
       );
     } finally {
       setSavingFarm(false);
@@ -382,12 +382,11 @@ export default function Farm() {
       setMessage(
         "Crop added successfully 🌾"
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
 
       setError(
-        err.response?.data?.message ||
-          "Failed to add crop."
+        getApiErrorMessage(err, "Failed to add crop.")
       );
     } finally {
       setAddingCrop(false);

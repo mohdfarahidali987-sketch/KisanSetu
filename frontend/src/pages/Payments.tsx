@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getApiErrorMessage } from "../utils/error";
 
 interface Mill {
   id: string;
@@ -65,12 +66,11 @@ export default function Payments() {
         setPayments(
           response.data.data || []
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
 
         setError(
-          err.response?.data?.message ||
-            "Failed to load payments"
+          getApiErrorMessage(err, "Failed to load payments")
         );
       } finally {
         setLoading(false);
