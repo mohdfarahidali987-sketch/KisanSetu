@@ -61,7 +61,12 @@ export const ModelName = {
   KolhuRate: 'KolhuRate',
   Transporter: 'Transporter',
   SugarcaneSlip: 'SugarcaneSlip',
-  Payment: 'Payment'
+  Payment: 'Payment',
+  MarketplaceListing: 'MarketplaceListing',
+  PurchaseOffer: 'PurchaseOffer',
+  MarketplaceOrder: 'MarketplaceOrder',
+  MarketplaceAuditLog: 'MarketplaceAuditLog',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -235,12 +240,117 @@ export const PaymentScalarFieldEnum = {
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+export const MarketplaceListingScalarFieldEnum = {
+  id: 'id',
+  farmerId: 'farmerId',
+  farmId: 'farmId',
+  cropId: 'cropId',
+  cropType: 'cropType',
+  quantity: 'quantity',
+  remainingQuantity: 'remainingQuantity',
+  expectedPricePerQuintal: 'expectedPricePerQuintal',
+  harvestReadyDate: 'harvestReadyDate',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MarketplaceListingScalarFieldEnum = (typeof MarketplaceListingScalarFieldEnum)[keyof typeof MarketplaceListingScalarFieldEnum]
+
+
+export const PurchaseOfferScalarFieldEnum = {
+  id: 'id',
+  listingId: 'listingId',
+  buyerUserId: 'buyerUserId',
+  buyerType: 'buyerType',
+  millId: 'millId',
+  kolhuId: 'kolhuId',
+  offeredPricePerQuintal: 'offeredPricePerQuintal',
+  requestedQuantity: 'requestedQuantity',
+  transportCost: 'transportCost',
+  farmerTransportCost: 'farmerTransportCost',
+  transportResponsibility: 'transportResponsibility',
+  notes: 'notes',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOfferScalarFieldEnum = (typeof PurchaseOfferScalarFieldEnum)[keyof typeof PurchaseOfferScalarFieldEnum]
+
+
+export const MarketplaceOrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  listingId: 'listingId',
+  offerId: 'offerId',
+  farmerId: 'farmerId',
+  buyerUserId: 'buyerUserId',
+  buyerType: 'buyerType',
+  millId: 'millId',
+  kolhuId: 'kolhuId',
+  agreedQuantity: 'agreedQuantity',
+  agreedPricePerQuintal: 'agreedPricePerQuintal',
+  grossAmount: 'grossAmount',
+  transportCost: 'transportCost',
+  farmerTransportCost: 'farmerTransportCost',
+  transportResponsibility: 'transportResponsibility',
+  netAmount: 'netAmount',
+  deliveryStatus: 'deliveryStatus',
+  paymentStatus: 'paymentStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MarketplaceOrderScalarFieldEnum = (typeof MarketplaceOrderScalarFieldEnum)[keyof typeof MarketplaceOrderScalarFieldEnum]
+
+
+export const MarketplaceAuditLogScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  previousState: 'previousState',
+  newState: 'newState',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type MarketplaceAuditLogScalarFieldEnum = (typeof MarketplaceAuditLogScalarFieldEnum)[keyof typeof MarketplaceAuditLogScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  isRead: 'isRead',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -257,4 +367,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

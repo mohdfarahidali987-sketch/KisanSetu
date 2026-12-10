@@ -19,6 +19,8 @@ import slipRoutes from "./routes/slip.routes.js";
 import paymentRoutes from "./routes/payment.routes.js";
 import millRoutes from "./routes/mill.routes.js";
 import kolhuRoutes from "./routes/kolhu.routes.js";
+import marketplaceRoutes from "./routes/marketplace.routes.js";
+import notificationRoutes from "./routes/notification.routes.js";
 
 export const createApp = () => {
   const app = express();
@@ -63,6 +65,8 @@ export const createApp = () => {
   app.use("/api/payments", paymentRoutes);
   app.use("/api/mills", millRoutes);
   app.use("/api/kolhus", kolhuRoutes);
+  app.use("/api/marketplace", marketplaceRoutes);
+  app.use("/api/notifications", notificationRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

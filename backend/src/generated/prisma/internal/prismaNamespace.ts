@@ -407,7 +407,12 @@ export const ModelName = {
   KolhuRate: 'KolhuRate',
   Transporter: 'Transporter',
   SugarcaneSlip: 'SugarcaneSlip',
-  Payment: 'Payment'
+  Payment: 'Payment',
+  MarketplaceListing: 'MarketplaceListing',
+  PurchaseOffer: 'PurchaseOffer',
+  MarketplaceOrder: 'MarketplaceOrder',
+  MarketplaceAuditLog: 'MarketplaceAuditLog',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "farmer" | "farm" | "crop" | "mill" | "millRate" | "kolhu" | "kolhuRate" | "transporter" | "sugarcaneSlip" | "payment"
+    modelProps: "user" | "farmer" | "farm" | "crop" | "mill" | "millRate" | "kolhu" | "kolhuRate" | "transporter" | "sugarcaneSlip" | "payment" | "marketplaceListing" | "purchaseOffer" | "marketplaceOrder" | "marketplaceAuditLog" | "notification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1246,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MarketplaceListing: {
+      payload: Prisma.$MarketplaceListingPayload<ExtArgs>
+      fields: Prisma.MarketplaceListingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MarketplaceListingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MarketplaceListingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>
+        }
+        findFirst: {
+          args: Prisma.MarketplaceListingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MarketplaceListingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>
+        }
+        findMany: {
+          args: Prisma.MarketplaceListingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>[]
+        }
+        create: {
+          args: Prisma.MarketplaceListingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>
+        }
+        createMany: {
+          args: Prisma.MarketplaceListingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MarketplaceListingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>[]
+        }
+        delete: {
+          args: Prisma.MarketplaceListingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>
+        }
+        update: {
+          args: Prisma.MarketplaceListingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>
+        }
+        deleteMany: {
+          args: Prisma.MarketplaceListingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MarketplaceListingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MarketplaceListingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>[]
+        }
+        upsert: {
+          args: Prisma.MarketplaceListingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceListingPayload>
+        }
+        aggregate: {
+          args: Prisma.MarketplaceListingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMarketplaceListing>
+        }
+        groupBy: {
+          args: Prisma.MarketplaceListingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MarketplaceListingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MarketplaceListingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MarketplaceListingCountAggregateOutputType> | number
+        }
+      }
+    }
+    PurchaseOffer: {
+      payload: Prisma.$PurchaseOfferPayload<ExtArgs>
+      fields: Prisma.PurchaseOfferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PurchaseOfferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PurchaseOfferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>
+        }
+        findFirst: {
+          args: Prisma.PurchaseOfferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PurchaseOfferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>
+        }
+        findMany: {
+          args: Prisma.PurchaseOfferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>[]
+        }
+        create: {
+          args: Prisma.PurchaseOfferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>
+        }
+        createMany: {
+          args: Prisma.PurchaseOfferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PurchaseOfferCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>[]
+        }
+        delete: {
+          args: Prisma.PurchaseOfferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>
+        }
+        update: {
+          args: Prisma.PurchaseOfferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>
+        }
+        deleteMany: {
+          args: Prisma.PurchaseOfferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PurchaseOfferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PurchaseOfferUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>[]
+        }
+        upsert: {
+          args: Prisma.PurchaseOfferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PurchaseOfferPayload>
+        }
+        aggregate: {
+          args: Prisma.PurchaseOfferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePurchaseOffer>
+        }
+        groupBy: {
+          args: Prisma.PurchaseOfferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PurchaseOfferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PurchaseOfferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PurchaseOfferCountAggregateOutputType> | number
+        }
+      }
+    }
+    MarketplaceOrder: {
+      payload: Prisma.$MarketplaceOrderPayload<ExtArgs>
+      fields: Prisma.MarketplaceOrderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MarketplaceOrderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MarketplaceOrderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>
+        }
+        findFirst: {
+          args: Prisma.MarketplaceOrderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MarketplaceOrderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>
+        }
+        findMany: {
+          args: Prisma.MarketplaceOrderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>[]
+        }
+        create: {
+          args: Prisma.MarketplaceOrderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>
+        }
+        createMany: {
+          args: Prisma.MarketplaceOrderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MarketplaceOrderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>[]
+        }
+        delete: {
+          args: Prisma.MarketplaceOrderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>
+        }
+        update: {
+          args: Prisma.MarketplaceOrderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>
+        }
+        deleteMany: {
+          args: Prisma.MarketplaceOrderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MarketplaceOrderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MarketplaceOrderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>[]
+        }
+        upsert: {
+          args: Prisma.MarketplaceOrderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceOrderPayload>
+        }
+        aggregate: {
+          args: Prisma.MarketplaceOrderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMarketplaceOrder>
+        }
+        groupBy: {
+          args: Prisma.MarketplaceOrderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MarketplaceOrderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MarketplaceOrderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MarketplaceOrderCountAggregateOutputType> | number
+        }
+      }
+    }
+    MarketplaceAuditLog: {
+      payload: Prisma.$MarketplaceAuditLogPayload<ExtArgs>
+      fields: Prisma.MarketplaceAuditLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MarketplaceAuditLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MarketplaceAuditLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>
+        }
+        findFirst: {
+          args: Prisma.MarketplaceAuditLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MarketplaceAuditLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>
+        }
+        findMany: {
+          args: Prisma.MarketplaceAuditLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>[]
+        }
+        create: {
+          args: Prisma.MarketplaceAuditLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>
+        }
+        createMany: {
+          args: Prisma.MarketplaceAuditLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MarketplaceAuditLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>[]
+        }
+        delete: {
+          args: Prisma.MarketplaceAuditLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>
+        }
+        update: {
+          args: Prisma.MarketplaceAuditLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.MarketplaceAuditLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MarketplaceAuditLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MarketplaceAuditLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.MarketplaceAuditLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MarketplaceAuditLogPayload>
+        }
+        aggregate: {
+          args: Prisma.MarketplaceAuditLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMarketplaceAuditLog>
+        }
+        groupBy: {
+          args: Prisma.MarketplaceAuditLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MarketplaceAuditLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MarketplaceAuditLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MarketplaceAuditLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    Notification: {
+      payload: Prisma.$NotificationPayload<ExtArgs>
+      fields: Prisma.NotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findMany: {
+          args: Prisma.NotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        create: {
+          args: Prisma.NotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        createMany: {
+          args: Prisma.NotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.NotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        update: {
+          args: Prisma.NotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotification>
+        }
+        groupBy: {
+          args: Prisma.NotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1435,12 +1810,117 @@ export const PaymentScalarFieldEnum = {
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+export const MarketplaceListingScalarFieldEnum = {
+  id: 'id',
+  farmerId: 'farmerId',
+  farmId: 'farmId',
+  cropId: 'cropId',
+  cropType: 'cropType',
+  quantity: 'quantity',
+  remainingQuantity: 'remainingQuantity',
+  expectedPricePerQuintal: 'expectedPricePerQuintal',
+  harvestReadyDate: 'harvestReadyDate',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MarketplaceListingScalarFieldEnum = (typeof MarketplaceListingScalarFieldEnum)[keyof typeof MarketplaceListingScalarFieldEnum]
+
+
+export const PurchaseOfferScalarFieldEnum = {
+  id: 'id',
+  listingId: 'listingId',
+  buyerUserId: 'buyerUserId',
+  buyerType: 'buyerType',
+  millId: 'millId',
+  kolhuId: 'kolhuId',
+  offeredPricePerQuintal: 'offeredPricePerQuintal',
+  requestedQuantity: 'requestedQuantity',
+  transportCost: 'transportCost',
+  farmerTransportCost: 'farmerTransportCost',
+  transportResponsibility: 'transportResponsibility',
+  notes: 'notes',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOfferScalarFieldEnum = (typeof PurchaseOfferScalarFieldEnum)[keyof typeof PurchaseOfferScalarFieldEnum]
+
+
+export const MarketplaceOrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  listingId: 'listingId',
+  offerId: 'offerId',
+  farmerId: 'farmerId',
+  buyerUserId: 'buyerUserId',
+  buyerType: 'buyerType',
+  millId: 'millId',
+  kolhuId: 'kolhuId',
+  agreedQuantity: 'agreedQuantity',
+  agreedPricePerQuintal: 'agreedPricePerQuintal',
+  grossAmount: 'grossAmount',
+  transportCost: 'transportCost',
+  farmerTransportCost: 'farmerTransportCost',
+  transportResponsibility: 'transportResponsibility',
+  netAmount: 'netAmount',
+  deliveryStatus: 'deliveryStatus',
+  paymentStatus: 'paymentStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MarketplaceOrderScalarFieldEnum = (typeof MarketplaceOrderScalarFieldEnum)[keyof typeof MarketplaceOrderScalarFieldEnum]
+
+
+export const MarketplaceAuditLogScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  previousState: 'previousState',
+  newState: 'newState',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type MarketplaceAuditLogScalarFieldEnum = (typeof MarketplaceAuditLogScalarFieldEnum)[keyof typeof MarketplaceAuditLogScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  isRead: 'isRead',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1457,6 +1937,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1560,6 +2049,153 @@ export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentStatus[]'
  */
 export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ListingStatus'
+ */
+export type EnumListingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ListingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ListingStatus[]'
+ */
+export type ListEnumListingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ListingStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BuyerType'
+ */
+export type EnumBuyerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuyerType'>
+    
+
+
+/**
+ * Reference to a field of type 'BuyerType[]'
+ */
+export type ListEnumBuyerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuyerType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TransportResponsibility'
+ */
+export type EnumTransportResponsibilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransportResponsibility'>
+    
+
+
+/**
+ * Reference to a field of type 'TransportResponsibility[]'
+ */
+export type ListEnumTransportResponsibilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransportResponsibility[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStatus'
+ */
+export type EnumOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStatus[]'
+ */
+export type ListEnumOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderDeliveryStatus'
+ */
+export type EnumOrderDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderDeliveryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderDeliveryStatus[]'
+ */
+export type ListEnumOrderDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderDeliveryStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderPaymentStatus'
+ */
+export type EnumOrderPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderPaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderPaymentStatus[]'
+ */
+export type ListEnumOrderPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderPaymentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MarketplaceEntityType'
+ */
+export type EnumMarketplaceEntityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarketplaceEntityType'>
+    
+
+
+/**
+ * Reference to a field of type 'MarketplaceEntityType[]'
+ */
+export type ListEnumMarketplaceEntityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarketplaceEntityType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'NotificationType'
+ */
+export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
+    
+
+
+/**
+ * Reference to a field of type 'NotificationType[]'
+ */
+export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1738,6 +2374,11 @@ export type GlobalOmitConfig = {
   transporter?: Prisma.TransporterOmit
   sugarcaneSlip?: Prisma.SugarcaneSlipOmit
   payment?: Prisma.PaymentOmit
+  marketplaceListing?: Prisma.MarketplaceListingOmit
+  purchaseOffer?: Prisma.PurchaseOfferOmit
+  marketplaceOrder?: Prisma.MarketplaceOrderOmit
+  marketplaceAuditLog?: Prisma.MarketplaceAuditLogOmit
+  notification?: Prisma.NotificationOmit
 }
 
 /* Types for Logging */

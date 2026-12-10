@@ -261,6 +261,7 @@ export type FarmWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Farm"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Farm"> | Date | string
   farmer?: Prisma.XOR<Prisma.FarmerScalarRelationFilter, Prisma.FarmerWhereInput>
+  listings?: Prisma.MarketplaceListingListRelationFilter
 }
 
 export type FarmOrderByWithRelationInput = {
@@ -275,6 +276,7 @@ export type FarmOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   farmer?: Prisma.FarmerOrderByWithRelationInput
+  listings?: Prisma.MarketplaceListingOrderByRelationAggregateInput
 }
 
 export type FarmWhereUniqueInput = Prisma.AtLeast<{
@@ -292,6 +294,7 @@ export type FarmWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Farm"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Farm"> | Date | string
   farmer?: Prisma.XOR<Prisma.FarmerScalarRelationFilter, Prisma.FarmerWhereInput>
+  listings?: Prisma.MarketplaceListingListRelationFilter
 }, "id">
 
 export type FarmOrderByWithAggregationInput = {
@@ -339,6 +342,7 @@ export type FarmCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   farmer: Prisma.FarmerCreateNestedOneWithoutFarmsInput
+  listings?: Prisma.MarketplaceListingCreateNestedManyWithoutFarmInput
 }
 
 export type FarmUncheckedCreateInput = {
@@ -352,6 +356,7 @@ export type FarmUncheckedCreateInput = {
   longitude?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  listings?: Prisma.MarketplaceListingUncheckedCreateNestedManyWithoutFarmInput
 }
 
 export type FarmUpdateInput = {
@@ -365,6 +370,7 @@ export type FarmUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   farmer?: Prisma.FarmerUpdateOneRequiredWithoutFarmsNestedInput
+  listings?: Prisma.MarketplaceListingUpdateManyWithoutFarmNestedInput
 }
 
 export type FarmUncheckedUpdateInput = {
@@ -378,6 +384,7 @@ export type FarmUncheckedUpdateInput = {
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listings?: Prisma.MarketplaceListingUncheckedUpdateManyWithoutFarmNestedInput
 }
 
 export type FarmCreateManyInput = {
@@ -477,6 +484,11 @@ export type FarmSumOrderByAggregateInput = {
   longitude?: Prisma.SortOrder
 }
 
+export type FarmScalarRelationFilter = {
+  is?: Prisma.FarmWhereInput
+  isNot?: Prisma.FarmWhereInput
+}
+
 export type FarmCreateNestedManyWithoutFarmerInput = {
   create?: Prisma.XOR<Prisma.FarmCreateWithoutFarmerInput, Prisma.FarmUncheckedCreateWithoutFarmerInput> | Prisma.FarmCreateWithoutFarmerInput[] | Prisma.FarmUncheckedCreateWithoutFarmerInput[]
   connectOrCreate?: Prisma.FarmCreateOrConnectWithoutFarmerInput | Prisma.FarmCreateOrConnectWithoutFarmerInput[]
@@ -527,6 +539,20 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type FarmCreateNestedOneWithoutListingsInput = {
+  create?: Prisma.XOR<Prisma.FarmCreateWithoutListingsInput, Prisma.FarmUncheckedCreateWithoutListingsInput>
+  connectOrCreate?: Prisma.FarmCreateOrConnectWithoutListingsInput
+  connect?: Prisma.FarmWhereUniqueInput
+}
+
+export type FarmUpdateOneRequiredWithoutListingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FarmCreateWithoutListingsInput, Prisma.FarmUncheckedCreateWithoutListingsInput>
+  connectOrCreate?: Prisma.FarmCreateOrConnectWithoutListingsInput
+  upsert?: Prisma.FarmUpsertWithoutListingsInput
+  connect?: Prisma.FarmWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FarmUpdateToOneWithWhereWithoutListingsInput, Prisma.FarmUpdateWithoutListingsInput>, Prisma.FarmUncheckedUpdateWithoutListingsInput>
+}
+
 export type FarmCreateWithoutFarmerInput = {
   id?: string
   name: string
@@ -537,6 +563,7 @@ export type FarmCreateWithoutFarmerInput = {
   longitude?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  listings?: Prisma.MarketplaceListingCreateNestedManyWithoutFarmInput
 }
 
 export type FarmUncheckedCreateWithoutFarmerInput = {
@@ -549,6 +576,7 @@ export type FarmUncheckedCreateWithoutFarmerInput = {
   longitude?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  listings?: Prisma.MarketplaceListingUncheckedCreateNestedManyWithoutFarmInput
 }
 
 export type FarmCreateOrConnectWithoutFarmerInput = {
@@ -593,6 +621,74 @@ export type FarmScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Farm"> | Date | string
 }
 
+export type FarmCreateWithoutListingsInput = {
+  id?: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  farmer: Prisma.FarmerCreateNestedOneWithoutFarmsInput
+}
+
+export type FarmUncheckedCreateWithoutListingsInput = {
+  id?: string
+  farmerId: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FarmCreateOrConnectWithoutListingsInput = {
+  where: Prisma.FarmWhereUniqueInput
+  create: Prisma.XOR<Prisma.FarmCreateWithoutListingsInput, Prisma.FarmUncheckedCreateWithoutListingsInput>
+}
+
+export type FarmUpsertWithoutListingsInput = {
+  update: Prisma.XOR<Prisma.FarmUpdateWithoutListingsInput, Prisma.FarmUncheckedUpdateWithoutListingsInput>
+  create: Prisma.XOR<Prisma.FarmCreateWithoutListingsInput, Prisma.FarmUncheckedCreateWithoutListingsInput>
+  where?: Prisma.FarmWhereInput
+}
+
+export type FarmUpdateToOneWithWhereWithoutListingsInput = {
+  where?: Prisma.FarmWhereInput
+  data: Prisma.XOR<Prisma.FarmUpdateWithoutListingsInput, Prisma.FarmUncheckedUpdateWithoutListingsInput>
+}
+
+export type FarmUpdateWithoutListingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmer?: Prisma.FarmerUpdateOneRequiredWithoutFarmsNestedInput
+}
+
+export type FarmUncheckedUpdateWithoutListingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  farmerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type FarmCreateManyFarmerInput = {
   id?: string
   name: string
@@ -615,6 +711,7 @@ export type FarmUpdateWithoutFarmerInput = {
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listings?: Prisma.MarketplaceListingUpdateManyWithoutFarmNestedInput
 }
 
 export type FarmUncheckedUpdateWithoutFarmerInput = {
@@ -627,6 +724,7 @@ export type FarmUncheckedUpdateWithoutFarmerInput = {
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listings?: Prisma.MarketplaceListingUncheckedUpdateManyWithoutFarmNestedInput
 }
 
 export type FarmUncheckedUpdateManyWithoutFarmerInput = {
@@ -642,6 +740,35 @@ export type FarmUncheckedUpdateManyWithoutFarmerInput = {
 }
 
 
+/**
+ * Count Type FarmCountOutputType
+ */
+
+export type FarmCountOutputType = {
+  listings: number
+}
+
+export type FarmCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  listings?: boolean | FarmCountOutputTypeCountListingsArgs
+}
+
+/**
+ * FarmCountOutputType without action
+ */
+export type FarmCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmCountOutputType
+   */
+  select?: Prisma.FarmCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * FarmCountOutputType without action
+ */
+export type FarmCountOutputTypeCountListingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MarketplaceListingWhereInput
+}
+
 
 export type FarmSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -655,6 +782,8 @@ export type FarmSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   farmer?: boolean | Prisma.FarmerDefaultArgs<ExtArgs>
+  listings?: boolean | Prisma.Farm$listingsArgs<ExtArgs>
+  _count?: boolean | Prisma.FarmCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["farm"]>
 
 export type FarmSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -701,6 +830,8 @@ export type FarmSelectScalar = {
 export type FarmOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "farmerId" | "name" | "village" | "district" | "state" | "latitude" | "longitude" | "createdAt" | "updatedAt", ExtArgs["result"]["farm"]>
 export type FarmInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   farmer?: boolean | Prisma.FarmerDefaultArgs<ExtArgs>
+  listings?: boolean | Prisma.Farm$listingsArgs<ExtArgs>
+  _count?: boolean | Prisma.FarmCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FarmIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   farmer?: boolean | Prisma.FarmerDefaultArgs<ExtArgs>
@@ -713,6 +844,7 @@ export type $FarmPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Farm"
   objects: {
     farmer: Prisma.$FarmerPayload<ExtArgs>
+    listings: Prisma.$MarketplaceListingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1120,6 +1252,7 @@ readonly fields: FarmFieldRefs;
 export interface Prisma__FarmClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   farmer<T extends Prisma.FarmerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmerDefaultArgs<ExtArgs>>): Prisma.Prisma__FarmerClient<runtime.Types.Result.GetResult<Prisma.$FarmerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  listings<T extends Prisma.Farm$listingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Farm$listingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketplaceListingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1557,6 +1690,30 @@ export type FarmDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Farms to delete.
    */
   limit?: number
+}
+
+/**
+ * Farm.listings
+ */
+export type Farm$listingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MarketplaceListing
+   */
+  select?: Prisma.MarketplaceListingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MarketplaceListing
+   */
+  omit?: Prisma.MarketplaceListingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MarketplaceListingInclude<ExtArgs> | null
+  where?: Prisma.MarketplaceListingWhereInput
+  orderBy?: Prisma.MarketplaceListingOrderByWithRelationInput | Prisma.MarketplaceListingOrderByWithRelationInput[]
+  cursor?: Prisma.MarketplaceListingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MarketplaceListingScalarFieldEnum | Prisma.MarketplaceListingScalarFieldEnum[]
 }
 
 /**

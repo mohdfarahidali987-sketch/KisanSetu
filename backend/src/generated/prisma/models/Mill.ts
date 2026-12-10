@@ -263,6 +263,8 @@ export type MillWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   rates?: Prisma.MillRateListRelationFilter
   slips?: Prisma.SugarcaneSlipListRelationFilter
+  purchaseOffers?: Prisma.PurchaseOfferListRelationFilter
+  marketplaceOrders?: Prisma.MarketplaceOrderListRelationFilter
 }
 
 export type MillOrderByWithRelationInput = {
@@ -279,6 +281,8 @@ export type MillOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   rates?: Prisma.MillRateOrderByRelationAggregateInput
   slips?: Prisma.SugarcaneSlipOrderByRelationAggregateInput
+  purchaseOffers?: Prisma.PurchaseOfferOrderByRelationAggregateInput
+  marketplaceOrders?: Prisma.MarketplaceOrderOrderByRelationAggregateInput
 }
 
 export type MillWhereUniqueInput = Prisma.AtLeast<{
@@ -298,6 +302,8 @@ export type MillWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   rates?: Prisma.MillRateListRelationFilter
   slips?: Prisma.SugarcaneSlipListRelationFilter
+  purchaseOffers?: Prisma.PurchaseOfferListRelationFilter
+  marketplaceOrders?: Prisma.MarketplaceOrderListRelationFilter
 }, "id" | "userId">
 
 export type MillOrderByWithAggregationInput = {
@@ -347,6 +353,8 @@ export type MillCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutMillInput
   rates?: Prisma.MillRateCreateNestedManyWithoutMillInput
   slips?: Prisma.SugarcaneSlipCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutMillInput
 }
 
 export type MillUncheckedCreateInput = {
@@ -362,6 +370,8 @@ export type MillUncheckedCreateInput = {
   updatedAt?: Date | string
   rates?: Prisma.MillRateUncheckedCreateNestedManyWithoutMillInput
   slips?: Prisma.SugarcaneSlipUncheckedCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutMillInput
 }
 
 export type MillUpdateInput = {
@@ -377,6 +387,8 @@ export type MillUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMillNestedInput
   rates?: Prisma.MillRateUpdateManyWithoutMillNestedInput
   slips?: Prisma.SugarcaneSlipUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutMillNestedInput
 }
 
 export type MillUncheckedUpdateInput = {
@@ -392,6 +404,8 @@ export type MillUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.MillRateUncheckedUpdateManyWithoutMillNestedInput
   slips?: Prisma.SugarcaneSlipUncheckedUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutMillNestedInput
 }
 
 export type MillCreateManyInput = {
@@ -551,6 +565,38 @@ export type MillUpdateOneRequiredWithoutSlipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MillUpdateToOneWithWhereWithoutSlipsInput, Prisma.MillUpdateWithoutSlipsInput>, Prisma.MillUncheckedUpdateWithoutSlipsInput>
 }
 
+export type MillCreateNestedOneWithoutPurchaseOffersInput = {
+  create?: Prisma.XOR<Prisma.MillCreateWithoutPurchaseOffersInput, Prisma.MillUncheckedCreateWithoutPurchaseOffersInput>
+  connectOrCreate?: Prisma.MillCreateOrConnectWithoutPurchaseOffersInput
+  connect?: Prisma.MillWhereUniqueInput
+}
+
+export type MillUpdateOneWithoutPurchaseOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.MillCreateWithoutPurchaseOffersInput, Prisma.MillUncheckedCreateWithoutPurchaseOffersInput>
+  connectOrCreate?: Prisma.MillCreateOrConnectWithoutPurchaseOffersInput
+  upsert?: Prisma.MillUpsertWithoutPurchaseOffersInput
+  disconnect?: Prisma.MillWhereInput | boolean
+  delete?: Prisma.MillWhereInput | boolean
+  connect?: Prisma.MillWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MillUpdateToOneWithWhereWithoutPurchaseOffersInput, Prisma.MillUpdateWithoutPurchaseOffersInput>, Prisma.MillUncheckedUpdateWithoutPurchaseOffersInput>
+}
+
+export type MillCreateNestedOneWithoutMarketplaceOrdersInput = {
+  create?: Prisma.XOR<Prisma.MillCreateWithoutMarketplaceOrdersInput, Prisma.MillUncheckedCreateWithoutMarketplaceOrdersInput>
+  connectOrCreate?: Prisma.MillCreateOrConnectWithoutMarketplaceOrdersInput
+  connect?: Prisma.MillWhereUniqueInput
+}
+
+export type MillUpdateOneWithoutMarketplaceOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.MillCreateWithoutMarketplaceOrdersInput, Prisma.MillUncheckedCreateWithoutMarketplaceOrdersInput>
+  connectOrCreate?: Prisma.MillCreateOrConnectWithoutMarketplaceOrdersInput
+  upsert?: Prisma.MillUpsertWithoutMarketplaceOrdersInput
+  disconnect?: Prisma.MillWhereInput | boolean
+  delete?: Prisma.MillWhereInput | boolean
+  connect?: Prisma.MillWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MillUpdateToOneWithWhereWithoutMarketplaceOrdersInput, Prisma.MillUpdateWithoutMarketplaceOrdersInput>, Prisma.MillUncheckedUpdateWithoutMarketplaceOrdersInput>
+}
+
 export type MillCreateWithoutUserInput = {
   id?: string
   name: string
@@ -563,6 +609,8 @@ export type MillCreateWithoutUserInput = {
   updatedAt?: Date | string
   rates?: Prisma.MillRateCreateNestedManyWithoutMillInput
   slips?: Prisma.SugarcaneSlipCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutMillInput
 }
 
 export type MillUncheckedCreateWithoutUserInput = {
@@ -577,6 +625,8 @@ export type MillUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   rates?: Prisma.MillRateUncheckedCreateNestedManyWithoutMillInput
   slips?: Prisma.SugarcaneSlipUncheckedCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutMillInput
 }
 
 export type MillCreateOrConnectWithoutUserInput = {
@@ -607,6 +657,8 @@ export type MillUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.MillRateUpdateManyWithoutMillNestedInput
   slips?: Prisma.SugarcaneSlipUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutMillNestedInput
 }
 
 export type MillUncheckedUpdateWithoutUserInput = {
@@ -621,6 +673,8 @@ export type MillUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.MillRateUncheckedUpdateManyWithoutMillNestedInput
   slips?: Prisma.SugarcaneSlipUncheckedUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutMillNestedInput
 }
 
 export type MillCreateWithoutRatesInput = {
@@ -635,6 +689,8 @@ export type MillCreateWithoutRatesInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMillInput
   slips?: Prisma.SugarcaneSlipCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutMillInput
 }
 
 export type MillUncheckedCreateWithoutRatesInput = {
@@ -649,6 +705,8 @@ export type MillUncheckedCreateWithoutRatesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   slips?: Prisma.SugarcaneSlipUncheckedCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutMillInput
 }
 
 export type MillCreateOrConnectWithoutRatesInput = {
@@ -679,6 +737,8 @@ export type MillUpdateWithoutRatesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMillNestedInput
   slips?: Prisma.SugarcaneSlipUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutMillNestedInput
 }
 
 export type MillUncheckedUpdateWithoutRatesInput = {
@@ -693,6 +753,8 @@ export type MillUncheckedUpdateWithoutRatesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   slips?: Prisma.SugarcaneSlipUncheckedUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutMillNestedInput
 }
 
 export type MillCreateWithoutSlipsInput = {
@@ -707,6 +769,8 @@ export type MillCreateWithoutSlipsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMillInput
   rates?: Prisma.MillRateCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutMillInput
 }
 
 export type MillUncheckedCreateWithoutSlipsInput = {
@@ -721,6 +785,8 @@ export type MillUncheckedCreateWithoutSlipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rates?: Prisma.MillRateUncheckedCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutMillInput
 }
 
 export type MillCreateOrConnectWithoutSlipsInput = {
@@ -751,6 +817,8 @@ export type MillUpdateWithoutSlipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMillNestedInput
   rates?: Prisma.MillRateUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutMillNestedInput
 }
 
 export type MillUncheckedUpdateWithoutSlipsInput = {
@@ -765,6 +833,168 @@ export type MillUncheckedUpdateWithoutSlipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.MillRateUncheckedUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutMillNestedInput
+}
+
+export type MillCreateWithoutPurchaseOffersInput = {
+  id?: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMillInput
+  rates?: Prisma.MillRateCreateNestedManyWithoutMillInput
+  slips?: Prisma.SugarcaneSlipCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutMillInput
+}
+
+export type MillUncheckedCreateWithoutPurchaseOffersInput = {
+  id?: string
+  userId: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rates?: Prisma.MillRateUncheckedCreateNestedManyWithoutMillInput
+  slips?: Prisma.SugarcaneSlipUncheckedCreateNestedManyWithoutMillInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutMillInput
+}
+
+export type MillCreateOrConnectWithoutPurchaseOffersInput = {
+  where: Prisma.MillWhereUniqueInput
+  create: Prisma.XOR<Prisma.MillCreateWithoutPurchaseOffersInput, Prisma.MillUncheckedCreateWithoutPurchaseOffersInput>
+}
+
+export type MillUpsertWithoutPurchaseOffersInput = {
+  update: Prisma.XOR<Prisma.MillUpdateWithoutPurchaseOffersInput, Prisma.MillUncheckedUpdateWithoutPurchaseOffersInput>
+  create: Prisma.XOR<Prisma.MillCreateWithoutPurchaseOffersInput, Prisma.MillUncheckedCreateWithoutPurchaseOffersInput>
+  where?: Prisma.MillWhereInput
+}
+
+export type MillUpdateToOneWithWhereWithoutPurchaseOffersInput = {
+  where?: Prisma.MillWhereInput
+  data: Prisma.XOR<Prisma.MillUpdateWithoutPurchaseOffersInput, Prisma.MillUncheckedUpdateWithoutPurchaseOffersInput>
+}
+
+export type MillUpdateWithoutPurchaseOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMillNestedInput
+  rates?: Prisma.MillRateUpdateManyWithoutMillNestedInput
+  slips?: Prisma.SugarcaneSlipUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutMillNestedInput
+}
+
+export type MillUncheckedUpdateWithoutPurchaseOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rates?: Prisma.MillRateUncheckedUpdateManyWithoutMillNestedInput
+  slips?: Prisma.SugarcaneSlipUncheckedUpdateManyWithoutMillNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutMillNestedInput
+}
+
+export type MillCreateWithoutMarketplaceOrdersInput = {
+  id?: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMillInput
+  rates?: Prisma.MillRateCreateNestedManyWithoutMillInput
+  slips?: Prisma.SugarcaneSlipCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutMillInput
+}
+
+export type MillUncheckedCreateWithoutMarketplaceOrdersInput = {
+  id?: string
+  userId: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rates?: Prisma.MillRateUncheckedCreateNestedManyWithoutMillInput
+  slips?: Prisma.SugarcaneSlipUncheckedCreateNestedManyWithoutMillInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutMillInput
+}
+
+export type MillCreateOrConnectWithoutMarketplaceOrdersInput = {
+  where: Prisma.MillWhereUniqueInput
+  create: Prisma.XOR<Prisma.MillCreateWithoutMarketplaceOrdersInput, Prisma.MillUncheckedCreateWithoutMarketplaceOrdersInput>
+}
+
+export type MillUpsertWithoutMarketplaceOrdersInput = {
+  update: Prisma.XOR<Prisma.MillUpdateWithoutMarketplaceOrdersInput, Prisma.MillUncheckedUpdateWithoutMarketplaceOrdersInput>
+  create: Prisma.XOR<Prisma.MillCreateWithoutMarketplaceOrdersInput, Prisma.MillUncheckedCreateWithoutMarketplaceOrdersInput>
+  where?: Prisma.MillWhereInput
+}
+
+export type MillUpdateToOneWithWhereWithoutMarketplaceOrdersInput = {
+  where?: Prisma.MillWhereInput
+  data: Prisma.XOR<Prisma.MillUpdateWithoutMarketplaceOrdersInput, Prisma.MillUncheckedUpdateWithoutMarketplaceOrdersInput>
+}
+
+export type MillUpdateWithoutMarketplaceOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMillNestedInput
+  rates?: Prisma.MillRateUpdateManyWithoutMillNestedInput
+  slips?: Prisma.SugarcaneSlipUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutMillNestedInput
+}
+
+export type MillUncheckedUpdateWithoutMarketplaceOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rates?: Prisma.MillRateUncheckedUpdateManyWithoutMillNestedInput
+  slips?: Prisma.SugarcaneSlipUncheckedUpdateManyWithoutMillNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutMillNestedInput
 }
 
 
@@ -775,11 +1005,15 @@ export type MillUncheckedUpdateWithoutSlipsInput = {
 export type MillCountOutputType = {
   rates: number
   slips: number
+  purchaseOffers: number
+  marketplaceOrders: number
 }
 
 export type MillCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rates?: boolean | MillCountOutputTypeCountRatesArgs
   slips?: boolean | MillCountOutputTypeCountSlipsArgs
+  purchaseOffers?: boolean | MillCountOutputTypeCountPurchaseOffersArgs
+  marketplaceOrders?: boolean | MillCountOutputTypeCountMarketplaceOrdersArgs
 }
 
 /**
@@ -806,6 +1040,20 @@ export type MillCountOutputTypeCountSlipsArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.SugarcaneSlipWhereInput
 }
 
+/**
+ * MillCountOutputType without action
+ */
+export type MillCountOutputTypeCountPurchaseOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOfferWhereInput
+}
+
+/**
+ * MillCountOutputType without action
+ */
+export type MillCountOutputTypeCountMarketplaceOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MarketplaceOrderWhereInput
+}
+
 
 export type MillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -821,6 +1069,8 @@ export type MillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rates?: boolean | Prisma.Mill$ratesArgs<ExtArgs>
   slips?: boolean | Prisma.Mill$slipsArgs<ExtArgs>
+  purchaseOffers?: boolean | Prisma.Mill$purchaseOffersArgs<ExtArgs>
+  marketplaceOrders?: boolean | Prisma.Mill$marketplaceOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.MillCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mill"]>
 
@@ -870,6 +1120,8 @@ export type MillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rates?: boolean | Prisma.Mill$ratesArgs<ExtArgs>
   slips?: boolean | Prisma.Mill$slipsArgs<ExtArgs>
+  purchaseOffers?: boolean | Prisma.Mill$purchaseOffersArgs<ExtArgs>
+  marketplaceOrders?: boolean | Prisma.Mill$marketplaceOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.MillCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MillIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -885,6 +1137,8 @@ export type $MillPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     user: Prisma.$UserPayload<ExtArgs>
     rates: Prisma.$MillRatePayload<ExtArgs>[]
     slips: Prisma.$SugarcaneSlipPayload<ExtArgs>[]
+    purchaseOffers: Prisma.$PurchaseOfferPayload<ExtArgs>[]
+    marketplaceOrders: Prisma.$MarketplaceOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1294,6 +1548,8 @@ export interface Prisma__MillClient<T, Null = never, ExtArgs extends runtime.Typ
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   rates<T extends Prisma.Mill$ratesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mill$ratesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MillRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   slips<T extends Prisma.Mill$slipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mill$slipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SugarcaneSlipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOffers<T extends Prisma.Mill$purchaseOffersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mill$purchaseOffersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  marketplaceOrders<T extends Prisma.Mill$marketplaceOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mill$marketplaceOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketplaceOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1779,6 +2035,54 @@ export type Mill$slipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.SugarcaneSlipScalarFieldEnum | Prisma.SugarcaneSlipScalarFieldEnum[]
+}
+
+/**
+ * Mill.purchaseOffers
+ */
+export type Mill$purchaseOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOffer
+   */
+  select?: Prisma.PurchaseOfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOffer
+   */
+  omit?: Prisma.PurchaseOfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOfferInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOfferWhereInput
+  orderBy?: Prisma.PurchaseOfferOrderByWithRelationInput | Prisma.PurchaseOfferOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOfferScalarFieldEnum | Prisma.PurchaseOfferScalarFieldEnum[]
+}
+
+/**
+ * Mill.marketplaceOrders
+ */
+export type Mill$marketplaceOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MarketplaceOrder
+   */
+  select?: Prisma.MarketplaceOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MarketplaceOrder
+   */
+  omit?: Prisma.MarketplaceOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MarketplaceOrderInclude<ExtArgs> | null
+  where?: Prisma.MarketplaceOrderWhereInput
+  orderBy?: Prisma.MarketplaceOrderOrderByWithRelationInput | Prisma.MarketplaceOrderOrderByWithRelationInput[]
+  cursor?: Prisma.MarketplaceOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MarketplaceOrderScalarFieldEnum | Prisma.MarketplaceOrderScalarFieldEnum[]
 }
 
 /**

@@ -49,3 +49,87 @@ export const PaymentStatus = {
 } as const
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const BuyerType = {
+  MILL: 'MILL',
+  KOLHU: 'KOLHU'
+} as const
+
+export type BuyerType = (typeof BuyerType)[keyof typeof BuyerType]
+
+
+export const ListingStatus = {
+  OPEN: 'OPEN',
+  PARTIALLY_FILLED: 'PARTIALLY_FILLED',
+  FILLED: 'FILLED',
+  CLOSED: 'CLOSED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type ListingStatus = (typeof ListingStatus)[keyof typeof ListingStatus]
+
+
+export const TransportResponsibility = {
+  FARMER: 'FARMER',
+  BUYER: 'BUYER',
+  SHARED: 'SHARED'
+} as const
+
+export type TransportResponsibility = (typeof TransportResponsibility)[keyof typeof TransportResponsibility]
+
+
+export const OfferStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type OfferStatus = (typeof OfferStatus)[keyof typeof OfferStatus]
+
+
+export const OrderDeliveryStatus = {
+  PENDING_CONFIRMATION: 'PENDING_CONFIRMATION',
+  CONFIRMED: 'CONFIRMED',
+  TRANSPORT_ASSIGNED: 'TRANSPORT_ASSIGNED',
+  IN_TRANSIT: 'IN_TRANSIT',
+  DELIVERED: 'DELIVERED',
+  WEIGHED: 'WEIGHED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  DISPUTED: 'DISPUTED'
+} as const
+
+export type OrderDeliveryStatus = (typeof OrderDeliveryStatus)[keyof typeof OrderDeliveryStatus]
+
+
+export const OrderPaymentStatus = {
+  PENDING: 'PENDING',
+  PARTIAL: 'PARTIAL',
+  PAID: 'PAID',
+  FAILED: 'FAILED'
+} as const
+
+export type OrderPaymentStatus = (typeof OrderPaymentStatus)[keyof typeof OrderPaymentStatus]
+
+
+export const MarketplaceEntityType = {
+  LISTING: 'LISTING',
+  OFFER: 'OFFER',
+  ORDER: 'ORDER'
+} as const
+
+export type MarketplaceEntityType = (typeof MarketplaceEntityType)[keyof typeof MarketplaceEntityType]
+
+
+export const NotificationType = {
+  NEW_OFFER: 'NEW_OFFER',
+  OFFER_ACCEPTED: 'OFFER_ACCEPTED',
+  OFFER_REJECTED: 'OFFER_REJECTED',
+  OFFER_WITHDRAWN: 'OFFER_WITHDRAWN',
+  ORDER_STATUS_CHANGED: 'ORDER_STATUS_CHANGED'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

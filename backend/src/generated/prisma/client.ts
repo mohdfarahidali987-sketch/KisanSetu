@@ -96,3 +96,28 @@ export type SugarcaneSlip = Prisma.SugarcaneSlipModel
  * 
  */
 export type Payment = Prisma.PaymentModel
+/**
+ * Model MarketplaceListing
+ * 
+ */
+export type MarketplaceListing = Prisma.MarketplaceListingModel
+/**
+ * Model PurchaseOffer
+ * 
+ */
+export type PurchaseOffer = Prisma.PurchaseOfferModel
+/**
+ * Model MarketplaceOrder
+ * 
+ */
+export type MarketplaceOrder = Prisma.MarketplaceOrderModel
+/**
+ * Model MarketplaceAuditLog
+ * 
+ */
+export type MarketplaceAuditLog = Prisma.MarketplaceAuditLogModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel

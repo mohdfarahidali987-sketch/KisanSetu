@@ -262,6 +262,8 @@ export type KolhuWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Kolhu"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   rates?: Prisma.KolhuRateListRelationFilter
+  purchaseOffers?: Prisma.PurchaseOfferListRelationFilter
+  marketplaceOrders?: Prisma.MarketplaceOrderListRelationFilter
 }
 
 export type KolhuOrderByWithRelationInput = {
@@ -277,6 +279,8 @@ export type KolhuOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   rates?: Prisma.KolhuRateOrderByRelationAggregateInput
+  purchaseOffers?: Prisma.PurchaseOfferOrderByRelationAggregateInput
+  marketplaceOrders?: Prisma.MarketplaceOrderOrderByRelationAggregateInput
 }
 
 export type KolhuWhereUniqueInput = Prisma.AtLeast<{
@@ -295,6 +299,8 @@ export type KolhuWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Kolhu"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   rates?: Prisma.KolhuRateListRelationFilter
+  purchaseOffers?: Prisma.PurchaseOfferListRelationFilter
+  marketplaceOrders?: Prisma.MarketplaceOrderListRelationFilter
 }, "id" | "userId">
 
 export type KolhuOrderByWithAggregationInput = {
@@ -343,6 +349,8 @@ export type KolhuCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutKolhuInput
   rates?: Prisma.KolhuRateCreateNestedManyWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutKolhuInput
 }
 
 export type KolhuUncheckedCreateInput = {
@@ -357,6 +365,8 @@ export type KolhuUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rates?: Prisma.KolhuRateUncheckedCreateNestedManyWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutKolhuInput
 }
 
 export type KolhuUpdateInput = {
@@ -371,6 +381,8 @@ export type KolhuUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutKolhuNestedInput
   rates?: Prisma.KolhuRateUpdateManyWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutKolhuNestedInput
 }
 
 export type KolhuUncheckedUpdateInput = {
@@ -385,6 +397,8 @@ export type KolhuUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.KolhuRateUncheckedUpdateManyWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutKolhuNestedInput
 }
 
 export type KolhuCreateManyInput = {
@@ -530,6 +544,38 @@ export type KolhuUpdateOneRequiredWithoutRatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.KolhuUpdateToOneWithWhereWithoutRatesInput, Prisma.KolhuUpdateWithoutRatesInput>, Prisma.KolhuUncheckedUpdateWithoutRatesInput>
 }
 
+export type KolhuCreateNestedOneWithoutPurchaseOffersInput = {
+  create?: Prisma.XOR<Prisma.KolhuCreateWithoutPurchaseOffersInput, Prisma.KolhuUncheckedCreateWithoutPurchaseOffersInput>
+  connectOrCreate?: Prisma.KolhuCreateOrConnectWithoutPurchaseOffersInput
+  connect?: Prisma.KolhuWhereUniqueInput
+}
+
+export type KolhuUpdateOneWithoutPurchaseOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.KolhuCreateWithoutPurchaseOffersInput, Prisma.KolhuUncheckedCreateWithoutPurchaseOffersInput>
+  connectOrCreate?: Prisma.KolhuCreateOrConnectWithoutPurchaseOffersInput
+  upsert?: Prisma.KolhuUpsertWithoutPurchaseOffersInput
+  disconnect?: Prisma.KolhuWhereInput | boolean
+  delete?: Prisma.KolhuWhereInput | boolean
+  connect?: Prisma.KolhuWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KolhuUpdateToOneWithWhereWithoutPurchaseOffersInput, Prisma.KolhuUpdateWithoutPurchaseOffersInput>, Prisma.KolhuUncheckedUpdateWithoutPurchaseOffersInput>
+}
+
+export type KolhuCreateNestedOneWithoutMarketplaceOrdersInput = {
+  create?: Prisma.XOR<Prisma.KolhuCreateWithoutMarketplaceOrdersInput, Prisma.KolhuUncheckedCreateWithoutMarketplaceOrdersInput>
+  connectOrCreate?: Prisma.KolhuCreateOrConnectWithoutMarketplaceOrdersInput
+  connect?: Prisma.KolhuWhereUniqueInput
+}
+
+export type KolhuUpdateOneWithoutMarketplaceOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.KolhuCreateWithoutMarketplaceOrdersInput, Prisma.KolhuUncheckedCreateWithoutMarketplaceOrdersInput>
+  connectOrCreate?: Prisma.KolhuCreateOrConnectWithoutMarketplaceOrdersInput
+  upsert?: Prisma.KolhuUpsertWithoutMarketplaceOrdersInput
+  disconnect?: Prisma.KolhuWhereInput | boolean
+  delete?: Prisma.KolhuWhereInput | boolean
+  connect?: Prisma.KolhuWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KolhuUpdateToOneWithWhereWithoutMarketplaceOrdersInput, Prisma.KolhuUpdateWithoutMarketplaceOrdersInput>, Prisma.KolhuUncheckedUpdateWithoutMarketplaceOrdersInput>
+}
+
 export type KolhuCreateWithoutUserInput = {
   id?: string
   name: string
@@ -541,6 +587,8 @@ export type KolhuCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rates?: Prisma.KolhuRateCreateNestedManyWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutKolhuInput
 }
 
 export type KolhuUncheckedCreateWithoutUserInput = {
@@ -554,6 +602,8 @@ export type KolhuUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rates?: Prisma.KolhuRateUncheckedCreateNestedManyWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutKolhuInput
 }
 
 export type KolhuCreateOrConnectWithoutUserInput = {
@@ -583,6 +633,8 @@ export type KolhuUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.KolhuRateUpdateManyWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutKolhuNestedInput
 }
 
 export type KolhuUncheckedUpdateWithoutUserInput = {
@@ -596,6 +648,8 @@ export type KolhuUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rates?: Prisma.KolhuRateUncheckedUpdateManyWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutKolhuNestedInput
 }
 
 export type KolhuCreateWithoutRatesInput = {
@@ -609,6 +663,8 @@ export type KolhuCreateWithoutRatesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutKolhuInput
 }
 
 export type KolhuUncheckedCreateWithoutRatesInput = {
@@ -622,6 +678,8 @@ export type KolhuUncheckedCreateWithoutRatesInput = {
   longitude?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutKolhuInput
 }
 
 export type KolhuCreateOrConnectWithoutRatesInput = {
@@ -651,6 +709,8 @@ export type KolhuUpdateWithoutRatesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutKolhuNestedInput
 }
 
 export type KolhuUncheckedUpdateWithoutRatesInput = {
@@ -664,6 +724,160 @@ export type KolhuUncheckedUpdateWithoutRatesInput = {
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutKolhuNestedInput
+}
+
+export type KolhuCreateWithoutPurchaseOffersInput = {
+  id?: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutKolhuInput
+  rates?: Prisma.KolhuRateCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderCreateNestedManyWithoutKolhuInput
+}
+
+export type KolhuUncheckedCreateWithoutPurchaseOffersInput = {
+  id?: string
+  userId: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rates?: Prisma.KolhuRateUncheckedCreateNestedManyWithoutKolhuInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutKolhuInput
+}
+
+export type KolhuCreateOrConnectWithoutPurchaseOffersInput = {
+  where: Prisma.KolhuWhereUniqueInput
+  create: Prisma.XOR<Prisma.KolhuCreateWithoutPurchaseOffersInput, Prisma.KolhuUncheckedCreateWithoutPurchaseOffersInput>
+}
+
+export type KolhuUpsertWithoutPurchaseOffersInput = {
+  update: Prisma.XOR<Prisma.KolhuUpdateWithoutPurchaseOffersInput, Prisma.KolhuUncheckedUpdateWithoutPurchaseOffersInput>
+  create: Prisma.XOR<Prisma.KolhuCreateWithoutPurchaseOffersInput, Prisma.KolhuUncheckedCreateWithoutPurchaseOffersInput>
+  where?: Prisma.KolhuWhereInput
+}
+
+export type KolhuUpdateToOneWithWhereWithoutPurchaseOffersInput = {
+  where?: Prisma.KolhuWhereInput
+  data: Prisma.XOR<Prisma.KolhuUpdateWithoutPurchaseOffersInput, Prisma.KolhuUncheckedUpdateWithoutPurchaseOffersInput>
+}
+
+export type KolhuUpdateWithoutPurchaseOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutKolhuNestedInput
+  rates?: Prisma.KolhuRateUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUpdateManyWithoutKolhuNestedInput
+}
+
+export type KolhuUncheckedUpdateWithoutPurchaseOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rates?: Prisma.KolhuRateUncheckedUpdateManyWithoutKolhuNestedInput
+  marketplaceOrders?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutKolhuNestedInput
+}
+
+export type KolhuCreateWithoutMarketplaceOrdersInput = {
+  id?: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutKolhuInput
+  rates?: Prisma.KolhuRateCreateNestedManyWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutKolhuInput
+}
+
+export type KolhuUncheckedCreateWithoutMarketplaceOrdersInput = {
+  id?: string
+  userId: string
+  name: string
+  village: string
+  district: string
+  state: string
+  latitude?: number | null
+  longitude?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rates?: Prisma.KolhuRateUncheckedCreateNestedManyWithoutKolhuInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutKolhuInput
+}
+
+export type KolhuCreateOrConnectWithoutMarketplaceOrdersInput = {
+  where: Prisma.KolhuWhereUniqueInput
+  create: Prisma.XOR<Prisma.KolhuCreateWithoutMarketplaceOrdersInput, Prisma.KolhuUncheckedCreateWithoutMarketplaceOrdersInput>
+}
+
+export type KolhuUpsertWithoutMarketplaceOrdersInput = {
+  update: Prisma.XOR<Prisma.KolhuUpdateWithoutMarketplaceOrdersInput, Prisma.KolhuUncheckedUpdateWithoutMarketplaceOrdersInput>
+  create: Prisma.XOR<Prisma.KolhuCreateWithoutMarketplaceOrdersInput, Prisma.KolhuUncheckedCreateWithoutMarketplaceOrdersInput>
+  where?: Prisma.KolhuWhereInput
+}
+
+export type KolhuUpdateToOneWithWhereWithoutMarketplaceOrdersInput = {
+  where?: Prisma.KolhuWhereInput
+  data: Prisma.XOR<Prisma.KolhuUpdateWithoutMarketplaceOrdersInput, Prisma.KolhuUncheckedUpdateWithoutMarketplaceOrdersInput>
+}
+
+export type KolhuUpdateWithoutMarketplaceOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutKolhuNestedInput
+  rates?: Prisma.KolhuRateUpdateManyWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutKolhuNestedInput
+}
+
+export type KolhuUncheckedUpdateWithoutMarketplaceOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  village?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rates?: Prisma.KolhuRateUncheckedUpdateManyWithoutKolhuNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutKolhuNestedInput
 }
 
 
@@ -673,10 +887,14 @@ export type KolhuUncheckedUpdateWithoutRatesInput = {
 
 export type KolhuCountOutputType = {
   rates: number
+  purchaseOffers: number
+  marketplaceOrders: number
 }
 
 export type KolhuCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rates?: boolean | KolhuCountOutputTypeCountRatesArgs
+  purchaseOffers?: boolean | KolhuCountOutputTypeCountPurchaseOffersArgs
+  marketplaceOrders?: boolean | KolhuCountOutputTypeCountMarketplaceOrdersArgs
 }
 
 /**
@@ -696,6 +914,20 @@ export type KolhuCountOutputTypeCountRatesArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.KolhuRateWhereInput
 }
 
+/**
+ * KolhuCountOutputType without action
+ */
+export type KolhuCountOutputTypeCountPurchaseOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOfferWhereInput
+}
+
+/**
+ * KolhuCountOutputType without action
+ */
+export type KolhuCountOutputTypeCountMarketplaceOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MarketplaceOrderWhereInput
+}
+
 
 export type KolhuSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -710,6 +942,8 @@ export type KolhuSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rates?: boolean | Prisma.Kolhu$ratesArgs<ExtArgs>
+  purchaseOffers?: boolean | Prisma.Kolhu$purchaseOffersArgs<ExtArgs>
+  marketplaceOrders?: boolean | Prisma.Kolhu$marketplaceOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.KolhuCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kolhu"]>
 
@@ -758,6 +992,8 @@ export type KolhuOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type KolhuInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rates?: boolean | Prisma.Kolhu$ratesArgs<ExtArgs>
+  purchaseOffers?: boolean | Prisma.Kolhu$purchaseOffersArgs<ExtArgs>
+  marketplaceOrders?: boolean | Prisma.Kolhu$marketplaceOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.KolhuCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type KolhuIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -772,6 +1008,8 @@ export type $KolhuPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     rates: Prisma.$KolhuRatePayload<ExtArgs>[]
+    purchaseOffers: Prisma.$PurchaseOfferPayload<ExtArgs>[]
+    marketplaceOrders: Prisma.$MarketplaceOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1180,6 +1418,8 @@ export interface Prisma__KolhuClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   rates<T extends Prisma.Kolhu$ratesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolhu$ratesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KolhuRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOffers<T extends Prisma.Kolhu$purchaseOffersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolhu$purchaseOffersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  marketplaceOrders<T extends Prisma.Kolhu$marketplaceOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolhu$marketplaceOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketplaceOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1641,6 +1881,54 @@ export type Kolhu$ratesArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.KolhuRateScalarFieldEnum | Prisma.KolhuRateScalarFieldEnum[]
+}
+
+/**
+ * Kolhu.purchaseOffers
+ */
+export type Kolhu$purchaseOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOffer
+   */
+  select?: Prisma.PurchaseOfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOffer
+   */
+  omit?: Prisma.PurchaseOfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOfferInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOfferWhereInput
+  orderBy?: Prisma.PurchaseOfferOrderByWithRelationInput | Prisma.PurchaseOfferOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOfferScalarFieldEnum | Prisma.PurchaseOfferScalarFieldEnum[]
+}
+
+/**
+ * Kolhu.marketplaceOrders
+ */
+export type Kolhu$marketplaceOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MarketplaceOrder
+   */
+  select?: Prisma.MarketplaceOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MarketplaceOrder
+   */
+  omit?: Prisma.MarketplaceOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MarketplaceOrderInclude<ExtArgs> | null
+  where?: Prisma.MarketplaceOrderWhereInput
+  orderBy?: Prisma.MarketplaceOrderOrderByWithRelationInput | Prisma.MarketplaceOrderOrderByWithRelationInput[]
+  cursor?: Prisma.MarketplaceOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MarketplaceOrderScalarFieldEnum | Prisma.MarketplaceOrderScalarFieldEnum[]
 }
 
 /**
