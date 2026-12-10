@@ -5,6 +5,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getCachedApi, invalidateApiCache } from "../services/requestCache";
 import { getApiErrorMessage } from "../utils/error";
 
 interface Farm {
@@ -86,7 +87,7 @@ export default function Farm() {
           return;
         }
 
-        const response = await api.get(
+        const response = await getCachedApi<{ data: FarmerProfile }>(
           "/farmer/profile",
           {
             headers: {
@@ -277,6 +278,7 @@ export default function Farm() {
       const response = farm
         ? await api.patch(`/farmer/farms/${farm.id}`, farmPayload)
         : await api.post("/farmer/farms", farmPayload);
+      invalidateApiCache("/farmer/profile");
 
       const savedFarm =
         response.data?.data;
@@ -390,6 +392,7 @@ export default function Farm() {
       setMessage(
         "Crop added successfully 🌾"
       );
+      invalidateApiCache("/farmer/profile");
     } catch (err: unknown) {
       console.error(err);
 

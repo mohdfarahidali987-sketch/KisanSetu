@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../services/api";
+import { getCachedApi } from "../services/requestCache";
 import {
   closeListingApi,
   createListingApi,
@@ -82,7 +82,7 @@ export default function FarmerMarketplace() {
     try {
       setError("");
       const [profileRes, listingsRes, ordersRes] = await Promise.all([
-        api.get("/farmer/profile"),
+        getCachedApi<{ data: { farms?: FarmerFarm[]; crops?: FarmerCrop[] } }>("/farmer/profile"),
         getMyListingsApi({
           status: statusFilter === "ALL" ? undefined : statusFilter,
           page,

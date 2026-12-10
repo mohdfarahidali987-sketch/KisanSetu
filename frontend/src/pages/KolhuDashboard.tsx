@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { preloadRoute } from "../services/routePrefetch";
 import {
   getApiErrorMessage,
   getApiErrorStatus,
@@ -332,8 +333,8 @@ export default function KolhuDashboard() {
 
           <div className="flex items-center gap-4">
 
-            <button type="button" onClick={() => navigate("/marketplace/buyer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
-            <button type="button" onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
+            <button type="button" onMouseEnter={() => preloadRoute("/marketplace/buyer")} onFocus={() => preloadRoute("/marketplace/buyer")} onClick={() => navigate("/marketplace/buyer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
+            <button type="button" onMouseEnter={() => preloadRoute("/analytics")} onFocus={() => preloadRoute("/analytics")} onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
 
             <span className="hidden md:block font-semibold">
               {kolhu?.name}

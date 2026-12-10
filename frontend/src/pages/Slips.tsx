@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../services/api";
+import { getCachedApi } from "../services/requestCache";
 import { getApiErrorMessage } from "../utils/error";
 
 interface Mill {
@@ -52,7 +52,7 @@ export default function Slips() {
         setLoading(true);
         setError("");
 
-        const response = await api.get(
+        const response = await getCachedApi<{ data: Slip[] }>(
           "/slips",
           {
             headers: {

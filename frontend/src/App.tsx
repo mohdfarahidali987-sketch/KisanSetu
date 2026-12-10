@@ -5,23 +5,25 @@ import {
   Navigate,
   Outlet,
 } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { pageLoaders } from "./services/routePrefetch";
 
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import CompareBuyers from "./pages/CompareBuyers";
-import Farm from "./pages/Farm";
-import Slips from "./pages/Slips";
-import Payments from "./pages/Payments";
-import MillDashboard from "./pages/MillDashboard";
-import KolhuDashboard from "./pages/KolhuDashboard";
-import Signup from "./pages/Signup";
-import MillSetup from "./pages/MillSetup";
-import KolhuSetup from "./pages/KolhuSetup";
-import FarmerMarketplace from "./pages/FarmerMarketplace";
-import BuyerMarketplace from "./pages/BuyerMarketplace";
-import ListingOffers from "./pages/ListingOffers";
-import MarketplaceOrders from "./pages/MarketplaceOrders";
-import Analytics from "./pages/Analytics";
+const Login = lazy(pageLoaders.login);
+const Dashboard = lazy(pageLoaders.dashboard);
+const CompareBuyers = lazy(pageLoaders.compare);
+const Farm = lazy(pageLoaders.farm);
+const Slips = lazy(pageLoaders.slips);
+const Payments = lazy(pageLoaders.payments);
+const MillDashboard = lazy(pageLoaders.millDashboard);
+const KolhuDashboard = lazy(pageLoaders.kolhuDashboard);
+const Signup = lazy(pageLoaders.signup);
+const MillSetup = lazy(pageLoaders.millSetup);
+const KolhuSetup = lazy(pageLoaders.kolhuSetup);
+const FarmerMarketplace = lazy(pageLoaders.farmerMarketplace);
+const BuyerMarketplace = lazy(pageLoaders.buyerMarketplace);
+const ListingOffers = lazy(pageLoaders.listingOffers);
+const MarketplaceOrders = lazy(pageLoaders.orders);
+const Analytics = lazy(pageLoaders.analytics);
 
 function MarketplaceAccess({ roles }: { roles: string[] }) {
   if (!localStorage.getItem("token")) return <Navigate to="/login" replace />;
@@ -41,7 +43,8 @@ function MarketplaceAccess({ roles }: { roles: string[] }) {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
+      <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-gray-100 text-sm font-medium text-gray-600">Loading page…</div>}>
+       <Routes>
 
         <Route
           path="/"
@@ -123,7 +126,8 @@ function App() {
           <Route path="/admin-dashboard" element={<Analytics />} />
         </Route>
 
-      </Routes>
+       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

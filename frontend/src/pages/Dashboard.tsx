@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../services/api";
+import { getCachedApi, invalidateApiCache } from "../services/requestCache";
+import { preloadRoute } from "../services/routePrefetch";
 import {
   getApiErrorMessage,
   getApiErrorStatus,
@@ -142,6 +143,8 @@ const fetchDashboardData = async (
 
     if (showRefresh) {
       setRefreshing(true);
+      invalidateApiCache("/farmer/profile");
+      invalidateApiCache("/slips");
     }
 
     setError("");
@@ -154,11 +157,11 @@ const fetchDashboardData = async (
       profileResponse,
       slipsResponse,
     ] = await Promise.all([
-      api.get("/farmer/profile", {
+      getCachedApi<{ data: { farms?: Farm[]; crops?: Crop[] } }>("/farmer/profile", {
         headers,
       }),
 
-      api.get("/slips", {
+      getCachedApi<{ data: Slip[] }>("/slips", {
         headers,
       }),
     ]);
@@ -166,8 +169,9 @@ const fetchDashboardData = async (
     const profile =
       profileResponse.data.data;
 
-    const fetchedSlips: Slip[] =
-      slipsResponse.data.data || [];
+    const fetchedSlips: Slip[] = [
+      ...(slipsResponse.data.data || []),
+    ];
 
     // Sort newest Parchi first
     fetchedSlips.sort(
@@ -244,11 +248,11 @@ useEffect(() => {
         profileResponse,
         slipsResponse,
       ] = await Promise.all([
-        api.get("/farmer/profile", {
+        getCachedApi<{ data: { farms?: Farm[]; crops?: Crop[] } }>("/farmer/profile", {
           headers,
         }),
 
-        api.get("/slips", {
+        getCachedApi<{ data: Slip[] }>("/slips", {
           headers,
         }),
       ]);
@@ -261,8 +265,9 @@ useEffect(() => {
       const profile =
         profileResponse.data.data;
 
-      const fetchedSlips: Slip[] =
-        slipsResponse.data.data || [];
+      const fetchedSlips: Slip[] = [
+        ...(slipsResponse.data.data || []),
+      ];
 
       fetchedSlips.sort(
         (a, b) =>
@@ -394,8 +399,8 @@ useEffect(() => {
 
           <div className="flex items-center gap-4">
 
-            <button type="button" onClick={() => navigate("/marketplace/farmer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
-            <button type="button" onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
+            <button type="button" onMouseEnter={() => preloadRoute("/marketplace/farmer")} onFocus={() => preloadRoute("/marketplace/farmer")} onClick={() => navigate("/marketplace/farmer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
+            <button type="button" onMouseEnter={() => preloadRoute("/analytics")} onFocus={() => preloadRoute("/analytics")} onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
 
             <span className="hidden md:block font-semibold">
               {farmerName}

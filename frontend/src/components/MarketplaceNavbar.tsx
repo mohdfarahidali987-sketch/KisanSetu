@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  getNotificationsApi,
   markAllNotificationsReadApi,
   markNotificationReadApi,
 } from "../services/marketplace";
+import { getCachedApi, invalidateApiCache } from "../services/requestCache";
+import { preloadRoute } from "../services/routePrefetch";
 import type { NotificationItem } from "../types/marketplace";
 
 interface StoredUser {
@@ -50,10 +51,15 @@ export function MarketplaceNavbar() {
     let cancelled = false;
     const loadNotifications = async () => {
       try {
-        const res = await getNotificationsApi({ limit: 8 });
+        const res = await getCachedApi<{ data: { items: NotificationItem[]; pagination: unknown; unreadCount: number } }>(
+          "/notifications",
+          { params: { limit: 8 } },
+          20_000
+        );
+        const data = res.data.data;
         if (!cancelled) {
-          setNotifications(res.items);
-          setUnreadCount(res.unreadCount);
+          setNotifications(data.items);
+          setUnreadCount(data.unreadCount);
         }
       } catch {
         // Non-blocking notification fetch
@@ -69,6 +75,7 @@ export function MarketplaceNavbar() {
   const handleMarkRead = async (id: string) => {
     try {
       await markNotificationReadApi(id);
+      invalidateApiCache("/notifications");
       setNotifications((prev) =>
         prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
       );
@@ -81,6 +88,7 @@ export function MarketplaceNavbar() {
   const handleMarkAllRead = async () => {
     try {
       await markAllNotificationsReadApi();
+      invalidateApiCache("/notifications");
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch {
@@ -89,6 +97,7 @@ export function MarketplaceNavbar() {
   };
 
   const handleLogout = () => {
+    invalidateApiCache();
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     navigate("/login");
@@ -108,6 +117,8 @@ export function MarketplaceNavbar() {
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <button
             type="button"
+            onMouseEnter={() => preloadRoute(dashboardPath)}
+            onFocus={() => preloadRoute(dashboardPath)}
             onClick={() => navigate(dashboardPath)}
             className="bg-green-800 hover:bg-green-900 px-3.5 py-2 rounded-lg text-sm font-semibold"
           >
@@ -116,6 +127,8 @@ export function MarketplaceNavbar() {
 
           <button
             type="button"
+            onMouseEnter={() => preloadRoute(marketplacePath)}
+            onFocus={() => preloadRoute(marketplacePath)}
             onClick={() => navigate(marketplacePath)}
             className="bg-green-800 hover:bg-green-900 px-3.5 py-2 rounded-lg text-sm font-semibold"
           >
@@ -124,6 +137,8 @@ export function MarketplaceNavbar() {
 
           <button
             type="button"
+            onMouseEnter={() => preloadRoute("/marketplace/orders")}
+            onFocus={() => preloadRoute("/marketplace/orders")}
             onClick={() => navigate("/marketplace/orders")}
             className="bg-green-800 hover:bg-green-900 px-3.5 py-2 rounded-lg text-sm font-semibold"
           >
@@ -132,6 +147,8 @@ export function MarketplaceNavbar() {
 
           <button
             type="button"
+            onMouseEnter={() => preloadRoute("/analytics")}
+            onFocus={() => preloadRoute("/analytics")}
             onClick={() => navigate("/analytics")}
             className="bg-green-800 hover:bg-green-900 px-3.5 py-2 rounded-lg text-sm font-semibold"
           >

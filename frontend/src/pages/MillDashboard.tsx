@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
 import axios from "axios";
+import { preloadRoute } from "../services/routePrefetch";
 
 interface MillRate {
   id: string;
@@ -391,8 +392,8 @@ export default function MillDashboard() {
 
           <div className="flex items-center gap-4">
 
-            <button type="button" onClick={() => navigate("/marketplace/buyer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
-            <button type="button" onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
+            <button type="button" onMouseEnter={() => preloadRoute("/marketplace/buyer")} onFocus={() => preloadRoute("/marketplace/buyer")} onClick={() => navigate("/marketplace/buyer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
+            <button type="button" onMouseEnter={() => preloadRoute("/analytics")} onFocus={() => preloadRoute("/analytics")} onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
 
             <div className="hidden md:block text-right">
 
