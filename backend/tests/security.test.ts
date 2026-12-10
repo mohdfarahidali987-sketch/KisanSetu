@@ -516,5 +516,96 @@ describe("Milestone 1: Security, Auth, RBAC & Validation", () => {
 
       assert.equal(res.status, 400);
     });
+
+    it("allows a farmer to save a farm address without GPS coordinates", async () => {
+      stubPrismaModel("user", {
+        findUnique: async () => ({ id: "farmer-user-1", role: UserRole.FARMER }),
+      });
+      stubPrismaModel("farmer", {
+        findUnique: async () => ({ id: "farmer-1" }),
+      });
+      stubPrismaModel("farm", {
+        create: async (args: { data: Record<string, unknown> }) => ({
+          id: "farm-1",
+          ...args.data,
+          latitude: null,
+          longitude: null,
+        }),
+      });
+
+      const token = generateToken("farmer-user-1", UserRole.FARMER);
+      const res = await dispatchRequest(app, "/api/farmer/farms", {
+        method: "POST",
+        token,
+        body: {
+          name: "North Farm",
+          village: "Hapur",
+          district: "Hapur",
+          state: "Uttar Pradesh",
+        },
+      });
+
+      assert.equal(res.status, 201);
+    });
+
+    it("prevents a farmer from editing another farmer's farm location", async () => {
+      stubPrismaModel("user", {
+        findUnique: async () => ({ id: "farmer-user-1", role: UserRole.FARMER }),
+      });
+      stubPrismaModel("farm", {
+        findUnique: async () => ({
+          id: "farm-other",
+          farmer: { userId: "farmer-user-other" },
+        }),
+      });
+
+      const token = generateToken("farmer-user-1", UserRole.FARMER);
+      const res = await dispatchRequest(app, "/api/farmer/farms/farm-other", {
+        method: "PATCH",
+        token,
+        body: {
+          name: "North Farm",
+          village: "Hapur",
+          district: "Hapur",
+          state: "Uttar Pradesh",
+          latitude: 28.73,
+          longitude: 77.78,
+        },
+      });
+
+      assert.equal(res.status, 403);
+    });
+
+    it("updates the farmer's existing farm instead of creating a duplicate", async () => {
+      stubPrismaModel("user", {
+        findUnique: async () => ({ id: "farmer-user-1", role: UserRole.FARMER }),
+      });
+      stubPrismaModel("farm", {
+        findUnique: async () => ({
+          id: "farm-1",
+          farmer: { userId: "farmer-user-1" },
+        }),
+        update: async (args: { where: { id: string }; data: Record<string, unknown> }) => ({
+          id: args.where.id,
+          ...args.data,
+        }),
+      });
+
+      const token = generateToken("farmer-user-1", UserRole.FARMER);
+      const res = await dispatchRequest(app, "/api/farmer/farms/farm-1", {
+        method: "PATCH",
+        token,
+        body: {
+          name: "North Farm",
+          village: "Hapur",
+          district: "Hapur",
+          state: "Uttar Pradesh",
+          latitude: 28.73,
+          longitude: 77.78,
+        },
+      });
+
+      assert.equal(res.status, 200);
+    });
   });
 });

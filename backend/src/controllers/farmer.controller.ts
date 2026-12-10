@@ -4,6 +4,7 @@ import { AuthRequest } from "../middleware/auth.middleware.js";
 import {
   getFarmerProfile,
   addFarm,
+  updateFarm as updateFarmerFarm,
   addCrop,
 } from "../services/farmer.service.js";
 import {
@@ -52,6 +53,26 @@ export const createFarm = async (
     return res.status(201).json({
       success: true,
       message: "Farm added successfully",
+      data: farm,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const updateFarm = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const farmId = trimmedString(1, 100).parse(req.params.id);
+    const data = farmSchema.parse(req.body);
+    const farm = await updateFarmerFarm(req.user!.userId, farmId, data);
+
+    return res.status(200).json({
+      success: true,
+      message: "Farm updated successfully",
       data: farm,
     });
   } catch (error) {

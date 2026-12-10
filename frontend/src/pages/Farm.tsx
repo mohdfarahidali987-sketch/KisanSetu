@@ -156,9 +156,14 @@ export default function Farm() {
   // =========================
 
   const getCurrentLocation = () => {
+    if (!window.isSecureContext) {
+      setError("Current location needs a secure connection (HTTPS or localhost). Enter the coordinates manually below, or open this app over HTTPS.");
+      return;
+    }
+
     if (!navigator.geolocation) {
       setError(
-        "Geolocation is not supported by this browser."
+        "This browser does not provide location access. Enter the coordinates manually below."
       );
 
       return;
@@ -180,7 +185,7 @@ export default function Farm() {
         setLongitude(lng);
 
         setMessage(
-          "Farm location detected successfully 📍"
+          "Current device coordinates added. Confirm they match your farm location. 📍"
         );
 
         setGettingLocation(false);
@@ -190,16 +195,19 @@ export default function Farm() {
           locationError
         );
 
-        setError(
-          "Location access was denied. Please allow location permission."
-        );
+        const messages: Record<number, string> = {
+          1: "Location permission was denied. Allow location access in your browser settings, or enter coordinates manually below.",
+          2: "Your device could not determine its location. Try again outdoors or enter coordinates manually below.",
+          3: "Location lookup timed out. Try again, or enter coordinates manually below.",
+        };
+        setError(messages[locationError.code] ?? "Could not get your current location. Enter coordinates manually below.");
 
         setGettingLocation(false);
       },
       {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 0,
+        enableHighAccuracy: false,
+        timeout: 20000,
+        maximumAge: 60000,
       }
     );
   };
@@ -242,35 +250,33 @@ export default function Farm() {
       return;
     }
 
+    if ((latitude === null) !== (longitude === null)) {
+      setError("Enter both latitude and longitude, or leave both blank to save the farm address without map coordinates.");
+      return;
+    }
     if (
-      latitude === null ||
-      longitude === null
+      latitude !== null &&
+      longitude !== null &&
+      (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
+        !Number.isFinite(longitude) || longitude < -180 || longitude > 180)
     ) {
-      setError(
-        "Please select your farm location before saving."
-      );
+      setError("Enter valid coordinates: latitude from -90 to 90 and longitude from -180 to 180.");
       return;
     }
 
     try {
       setSavingFarm(true);
 
-      const response = await api.post(
-        "/farmer/farms",
-        {
+      const farmPayload = {
           name: farmName.trim(),
           village: village.trim(),
           district: district.trim(),
           state: state.trim(),
-          latitude,
-          longitude,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+          ...(latitude !== null && longitude !== null ? { latitude, longitude } : {}),
+      };
+      const response = farm
+        ? await api.patch(`/farmer/farms/${farm.id}`, farmPayload)
+        : await api.post("/farmer/farms", farmPayload);
 
       const savedFarm =
         response.data?.data;
@@ -290,7 +296,9 @@ export default function Farm() {
       }
 
       setMessage(
-        "Farm saved successfully 🌾"
+        latitude === null || longitude === null
+          ? "Farm address saved. Add coordinates whenever you want distance-based buyer comparisons. 🌾"
+          : "Farm saved successfully 🌾"
       );
     } catch (err: unknown) {
       console.error(err);
@@ -780,16 +788,48 @@ export default function Farm() {
                   >
                     {gettingLocation
                       ? "Detecting..."
-                      : "Use My Location"}
+                      : "Use Device Location"}
                   </button>
 
                 </div>
 
+                <div className="mt-5 border-t border-green-200 pt-4">
+                  <p className="text-sm font-semibold text-gray-800">Enter coordinates manually</p>
+                  <p className="mt-1 text-xs text-gray-600">You can paste latitude and longitude from a pin in your map app. Both fields are required for distance-based buyer comparisons; your village, district, and state can still be saved without coordinates.</p>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <label className="text-sm font-medium text-gray-700">
+                      Latitude
+                      <input
+                        aria-label="Farm latitude"
+                        type="number"
+                        min="-90"
+                        max="90"
+                        step="any"
+                        value={latitude ?? ""}
+                        onChange={(event) => setLatitude(event.target.value === "" ? null : Number(event.target.value))}
+                        placeholder="e.g. 28.6139"
+                        className="mt-1 w-full rounded-lg border border-gray-300 bg-white p-3 outline-none focus:ring-2 focus:ring-green-500"
+                      />
+                    </label>
+                    <label className="text-sm font-medium text-gray-700">
+                      Longitude
+                      <input
+                        aria-label="Farm longitude"
+                        type="number"
+                        min="-180"
+                        max="180"
+                        step="any"
+                        value={longitude ?? ""}
+                        onChange={(event) => setLongitude(event.target.value === "" ? null : Number(event.target.value))}
+                        placeholder="e.g. 77.2090"
+                        className="mt-1 w-full rounded-lg border border-gray-300 bg-white p-3 outline-none focus:ring-2 focus:ring-green-500"
+                      />
+                    </label>
+                  </div>
+                </div>
+
                 <p className="text-xs text-gray-500 mt-4">
-                  This location will later be
-                  used to calculate distance
-                  and transportation cost to
-                  mills and kolhus.
+                  Current location is optional. You can enter coordinates above, or save only the village, district, and state and add coordinates later.
                 </p>
 
               </div>
@@ -1074,9 +1114,7 @@ export default function Farm() {
                   </h3>
 
                   <p className="text-gray-500 mt-2">
-                    Use "My Location"
-                    above to select your
-                    farm position.
+                    Use "My Location" above or enter the coordinates manually. You can also save your farm address first and add coordinates later.
                   </p>
                 </>
 

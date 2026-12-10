@@ -56,6 +56,40 @@ export const addFarm = async (
   });
 };
 
+export const updateFarm = async (
+  userId: string,
+  farmId: string,
+  data: {
+    name: string;
+    village: string;
+    district: string;
+    state: string;
+    latitude?: number;
+    longitude?: number;
+  }
+) => {
+  const farm = await prisma.farm.findUnique({
+    where: { id: farmId },
+    include: { farmer: { select: { userId: true } } },
+  });
+
+  if (!farm) {
+    throw new AppError("Farm not found", 404);
+  }
+  if (farm.farmer.userId !== userId) {
+    throw new AppError("You can only update your own farm", 403);
+  }
+
+  return prisma.farm.update({
+    where: { id: farmId },
+    data: {
+      ...data,
+      latitude: data.latitude ?? null,
+      longitude: data.longitude ?? null,
+    },
+  });
+};
+
 export const addCrop = async (
   userId: string,
   data: {
