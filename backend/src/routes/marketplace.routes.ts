@@ -19,6 +19,10 @@ import {
   updateOrderStatus,
   withdrawOffer,
 } from "../controllers/marketplace.controller.js";
+import {
+  createReview,
+  listOrderReviews,
+} from "../controllers/review.controller.js";
 
 const router = Router();
 
@@ -95,6 +99,16 @@ router.patch(
   "/orders/:id/status",
   requireRole(UserRole.FARMER, UserRole.MILL, UserRole.KOLHU, UserRole.ADMIN),
   updateOrderStatus
+);
+router.get(
+  "/orders/:id/reviews",
+  requireRole(UserRole.FARMER, UserRole.MILL, UserRole.KOLHU, UserRole.ADMIN),
+  listOrderReviews
+);
+router.post(
+  "/orders/:id/reviews",
+  requireRole(UserRole.FARMER, UserRole.MILL, UserRole.KOLHU),
+  createReview
 );
 
 export default router;

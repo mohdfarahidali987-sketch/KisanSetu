@@ -332,6 +332,9 @@ export default function KolhuDashboard() {
 
           <div className="flex items-center gap-4">
 
+            <button type="button" onClick={() => navigate("/marketplace/buyer")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Marketplace</button>
+            <button type="button" onClick={() => navigate("/analytics")} className="bg-green-800 hover:bg-green-900 px-4 py-2.5 rounded-lg font-semibold transition">Analytics</button>
+
             <span className="hidden md:block font-semibold">
               {kolhu?.name}
             </span>

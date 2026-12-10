@@ -270,6 +270,26 @@ describe("Milestone 1: Security, Auth, RBAC & Validation", () => {
     });
   });
 
+  describe("Analytics and Price Insight Access", () => {
+    it("mounts analytics and price insight behind authentication", async () => {
+      const analytics = await dispatchRequest(app, "/api/analytics/summary");
+      const insight = await dispatchRequest(app, "/api/insights/price?quantity=100");
+
+      assert.equal(analytics.status, 401);
+      assert.equal(insight.status, 401);
+    });
+
+    it("rejects a zero quantity for the price insight", async () => {
+      stubPrismaModel("user", {
+        findUnique: async () => ({ id: "farmer-user-1", role: UserRole.FARMER }),
+      });
+      const token = generateToken("farmer-user-1", UserRole.FARMER);
+      const response = await dispatchRequest(app, "/api/insights/price?quantity=0", { token });
+
+      assert.equal(response.status, 400);
+    });
+  });
+
   describe("RBAC & Ownership Enforcement (IDOR Prevention)", () => {
     it("rejects unauthenticated requests to protected routes", async () => {
       const res = await dispatchRequest(app, "/api/farmer/profile");

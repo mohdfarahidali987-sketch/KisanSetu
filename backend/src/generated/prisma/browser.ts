@@ -73,6 +73,11 @@ export type SugarcaneSlip = Prisma.SugarcaneSlipModel
  */
 export type Payment = Prisma.PaymentModel
 /**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel
+/**
  * Model MarketplaceListing
  * 
  */

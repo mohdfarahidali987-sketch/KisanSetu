@@ -170,6 +170,19 @@ export interface MarketplaceOrder {
   netAmount: number;
   deliveryStatus: OrderDeliveryStatus;
   paymentStatus: OrderPaymentStatus;
+  scheduledDeliveryAt: string | null;
+  weighedQuantity: number | null;
+  weighmentNotes: string | null;
+  vehicleNote: string | null;
+  reviews: Array<{
+    id: string;
+    authorUserId: string;
+    subjectUserId: string;
+    rating: number;
+    comment: string | null;
+    createdAt: string;
+    author: { id: string; name: string; role: string };
+  }>;
   createdAt: string;
   updatedAt: string;
 }
@@ -181,7 +194,8 @@ export interface NotificationItem {
     | "OFFER_ACCEPTED"
     | "OFFER_REJECTED"
     | "OFFER_WITHDRAWN"
-    | "ORDER_STATUS_CHANGED";
+    | "ORDER_STATUS_CHANGED"
+    | "PAYMENT_RECORDED";
   title: string;
   message: string;
   entityType: "LISTING" | "OFFER" | "ORDER" | null;

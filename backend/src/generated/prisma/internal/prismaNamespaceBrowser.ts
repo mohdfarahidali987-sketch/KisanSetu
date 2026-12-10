@@ -62,6 +62,7 @@ export const ModelName = {
   Transporter: 'Transporter',
   SugarcaneSlip: 'SugarcaneSlip',
   Payment: 'Payment',
+  Review: 'Review',
   MarketplaceListing: 'MarketplaceListing',
   PurchaseOffer: 'PurchaseOffer',
   MarketplaceOrder: 'MarketplaceOrder',
@@ -240,6 +241,19 @@ export const PaymentScalarFieldEnum = {
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  authorUserId: 'authorUserId',
+  subjectUserId: 'subjectUserId',
+  rating: 'rating',
+  comment: 'comment',
+  createdAt: 'createdAt'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
 export const MarketplaceListingScalarFieldEnum = {
   id: 'id',
   farmerId: 'farmerId',
@@ -300,6 +314,10 @@ export const MarketplaceOrderScalarFieldEnum = {
   netAmount: 'netAmount',
   deliveryStatus: 'deliveryStatus',
   paymentStatus: 'paymentStatus',
+  scheduledDeliveryAt: 'scheduledDeliveryAt',
+  weighedQuantity: 'weighedQuantity',
+  weighmentNotes: 'weighmentNotes',
+  vehicleNote: 'vehicleNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

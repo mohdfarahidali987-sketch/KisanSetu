@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getOrdersApi, updateOrderStatusApi } from "../services/marketplace";
+import {
+  createOrderReviewApi,
+  getOrdersApi,
+  updateOrderStatusApi,
+} from "../services/marketplace";
 import { MarketplaceNavbar } from "../components/MarketplaceNavbar";
 import { StatusBadge } from "../components/StatusBadge";
 import { ConfirmModal } from "../components/ConfirmModal";
@@ -126,6 +130,7 @@ export default function MarketplaceOrders() {
   const navigate = useNavigate();
 
   const storedUser = JSON.parse(localStorage.getItem("user") || "{}") as {
+    id?: string;
     role?: string;
   };
   const role = storedUser.role || "FARMER";
@@ -142,6 +147,14 @@ export default function MarketplaceOrders() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [logisticsInputs, setLogisticsInputs] = useState<Record<string, {
+    scheduledDeliveryAt: string;
+    weighedQuantity: string;
+    weighmentNotes: string;
+    vehicleNote: string;
+  }>>({});
+  const [reviewDrafts, setReviewDrafts] = useState<Record<string, { rating: number; comment: string }>>({});
+  const [reviewingId, setReviewingId] = useState<string | null>(null);
 
   const [confirmState, setConfirmState] = useState<{
     order: MarketplaceOrder;
@@ -189,6 +202,10 @@ export default function MarketplaceOrders() {
     payload: {
       deliveryStatus?: OrderDeliveryStatus;
       paymentStatus?: OrderPaymentStatus;
+      scheduledDeliveryAt?: string | null;
+      weighedQuantity?: number;
+      weighmentNotes?: string | null;
+      vehicleNote?: string | null;
     }
   ) => {
     try {
@@ -204,6 +221,24 @@ export default function MarketplaceOrders() {
       setConfirmState(null);
     } finally {
       setUpdatingId(null);
+    }
+  };
+
+  const submitReview = async (orderId: string) => {
+    const draft = reviewDrafts[orderId] ?? { rating: 5, comment: "" };
+    try {
+      setReviewingId(orderId);
+      setError("");
+      await createOrderReviewApi(orderId, {
+        rating: draft.rating,
+        comment: draft.comment.trim() || undefined,
+      });
+      setSuccess("Your transaction review was submitted.");
+      await loadOrders();
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, "Failed to submit review"));
+    } finally {
+      setReviewingId(null);
     }
   };
 
@@ -276,6 +311,12 @@ export default function MarketplaceOrders() {
         ) : (
           <div className="space-y-6">
             {orders.map((order) => {
+              const logistics = logisticsInputs[order.id] ?? {
+                scheduledDeliveryAt: order.scheduledDeliveryAt?.slice(0, 16) ?? "",
+                weighedQuantity: order.weighedQuantity?.toString() ?? "",
+                weighmentNotes: order.weighmentNotes ?? "",
+                vehicleNote: order.vehicleNote ?? "",
+              };
               const allowedActions = (
                 NEXT_DELIVERY_ACTIONS[order.deliveryStatus] || []
               ).filter((a) => a.roles.includes(role));
@@ -374,6 +415,34 @@ export default function MarketplaceOrders() {
                       </div>
                     </div>
 
+                    <section className="mt-5 rounded-xl border bg-slate-50 p-4">
+                      <h3 className="font-bold text-gray-900">Delivery details</h3>
+                      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {(isBuyer || role === "ADMIN") && <label className="text-xs font-semibold text-gray-600">Scheduled delivery
+                          <input type="datetime-local" value={logistics.scheduledDeliveryAt} onChange={(event) => setLogisticsInputs((prev) => ({ ...prev, [order.id]: { ...logistics, scheduledDeliveryAt: event.target.value } }))} className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" />
+                        </label>}
+                        <label className="text-xs font-semibold text-gray-600">Verified weight (quintals)
+                          <input type="number" min="0.01" step="0.01" value={logistics.weighedQuantity} onChange={(event) => setLogisticsInputs((prev) => ({ ...prev, [order.id]: { ...logistics, weighedQuantity: event.target.value } }))} className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" />
+                        </label>
+                        {(isBuyer || role === "ADMIN") && <label className="text-xs font-semibold text-gray-600">Vehicle / transporter
+                          <input maxLength={200} value={logistics.vehicleNote} onChange={(event) => setLogisticsInputs((prev) => ({ ...prev, [order.id]: { ...logistics, vehicleNote: event.target.value } }))} className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" placeholder="Vehicle number or transporter" />
+                        </label>}
+                        <label className="text-xs font-semibold text-gray-600">Weighment notes
+                          <input maxLength={500} value={logistics.weighmentNotes} onChange={(event) => setLogisticsInputs((prev) => ({ ...prev, [order.id]: { ...logistics, weighmentNotes: event.target.value } }))} className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" placeholder="Optional notes" />
+                        </label>
+                      </div>
+                      <button type="button" disabled={updatingId === order.id} onClick={() => void executeStatusUpdate(order.id, {
+                        weighedQuantity: logistics.weighedQuantity ? Number(logistics.weighedQuantity) : undefined,
+                        weighmentNotes: logistics.weighmentNotes.trim() || null,
+                        ...(isBuyer || role === "ADMIN" ? {
+                          scheduledDeliveryAt: logistics.scheduledDeliveryAt ? new Date(logistics.scheduledDeliveryAt).toISOString() : null,
+                          vehicleNote: logistics.vehicleNote.trim() || null,
+                        } : {}),
+                      })} className="mt-3 rounded-lg border bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 disabled:opacity-50">
+                        Save delivery details
+                      </button>
+                    </section>
+
                     {/* STATUS CONTROLS */}
                     <div className="flex flex-wrap justify-between items-center gap-3 mt-5 pt-4 border-t">
                       <span className="text-xs text-gray-500">
@@ -395,8 +464,16 @@ export default function MarketplaceOrders() {
                                   label: action.label,
                                 });
                               } else {
+                                if (action.status === "WEIGHED" && !logistics.weighedQuantity) {
+                                  setError("Enter the verified weight before marking the order weighed.");
+                                  return;
+                                }
                                 void executeStatusUpdate(order.id, {
                                   deliveryStatus: action.status,
+                                  ...(action.status === "WEIGHED" ? {
+                                    weighedQuantity: Number(logistics.weighedQuantity),
+                                    weighmentNotes: logistics.weighmentNotes.trim() || null,
+                                  } : {}),
                                 });
                               }
                             }}
@@ -445,6 +522,29 @@ export default function MarketplaceOrders() {
                         )}
                       </div>
                     </div>
+
+                    {order.deliveryStatus === "COMPLETED" && (
+                      <section className="mt-5 border-t pt-4">
+                        <h3 className="font-bold text-gray-900">Transaction review</h3>
+                        {order.reviews?.some((review) => review.authorUserId === storedUser.id) ? (
+                          <p className="mt-2 text-sm text-green-700">You reviewed this transaction. Thank you.</p>
+                        ) : (
+                          <div className="mt-3 flex flex-wrap items-end gap-3">
+                            <label className="text-xs font-semibold text-gray-600">Rating
+                              <select value={(reviewDrafts[order.id]?.rating ?? 5).toString()} onChange={(event) => setReviewDrafts((prev) => ({ ...prev, [order.id]: { rating: Number(event.target.value), comment: prev[order.id]?.comment ?? "" } }))} className="mt-1 block rounded-lg border bg-white px-3 py-2 text-sm">
+                                {[5, 4, 3, 2, 1].map((rating) => <option key={rating} value={rating}>{rating} / 5</option>)}
+                              </select>
+                            </label>
+                            <label className="min-w-56 flex-1 text-xs font-semibold text-gray-600">Comment (optional)
+                              <input maxLength={500} value={reviewDrafts[order.id]?.comment ?? ""} onChange={(event) => setReviewDrafts((prev) => ({ ...prev, [order.id]: { rating: prev[order.id]?.rating ?? 5, comment: event.target.value } }))} className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" placeholder="Share a note about this transaction" />
+                            </label>
+                            <button type="button" disabled={reviewingId === order.id} onClick={() => void submitReview(order.id)} className="rounded-lg bg-green-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-800 disabled:opacity-50">
+                              {reviewingId === order.id ? "Submitting…" : "Submit review"}
+                            </button>
+                          </div>
+                        )}
+                      </section>
+                    )}
                   </div>
                 </div>
               );

@@ -15,12 +15,24 @@ interface ComparisonResult {
 
   grossAmount: number;
   netAmount: number;
+
+  farmId: string;
+  farmName: string;
+}
+
+export interface ComparisonFilters {
+  quantity: number;
+  farmId?: string;
+  maxDistanceKm?: number;
+  minPricePerQuintal?: number;
+  buyerType?: "MILL" | "KOLHU";
 }
 
 export const compareBuyers = async (
   farmerId: string,
-  quantity: number
+  filters: ComparisonFilters
 ): Promise<ComparisonResult[]> => {
+  const { quantity } = filters;
 
   // --------------------------------
   // 1. Find farmer and farm location
@@ -46,8 +58,15 @@ export const compareBuyers = async (
     );
   }
 
-  // For now we use the farmer's first farm.
-  const farm = farmer.farms[0];
+  const farm = filters.farmId
+    ? farmer.farms.find((item) => item.id === filters.farmId)
+    : farmer.farms.find(
+        (item) => item.latitude !== null && item.longitude !== null
+      ) ?? farmer.farms[0];
+
+  if (!farm) {
+    throw new AppError("Selected farm was not found", 404);
+  }
 
   if (
     farm.latitude === null ||
@@ -105,6 +124,9 @@ export const compareBuyers = async (
   // =================================
 
   for (const mill of mills) {
+    if (filters.buyerType === "KOLHU") {
+      continue;
+    }
 
     const rate = mill.rates[0];
 
@@ -124,6 +146,20 @@ export const compareBuyers = async (
       mill.latitude,
       mill.longitude
     );
+
+    if (
+      filters.maxDistanceKm !== undefined &&
+      distance > filters.maxDistanceKm
+    ) {
+      continue;
+    }
+
+    if (
+      filters.minPricePerQuintal !== undefined &&
+      rate.pricePerQuintal < filters.minPricePerQuintal
+    ) {
+      continue;
+    }
 
     // --------------------------------
     // Gross earning
@@ -176,6 +212,8 @@ export const compareBuyers = async (
       netAmount: Number(
         netAmount.toFixed(2)
       ),
+      farmId: farm.id,
+      farmName: farm.name,
     });
   }
 
@@ -184,6 +222,9 @@ export const compareBuyers = async (
   // =================================
 
   for (const kolhu of kolhus) {
+    if (filters.buyerType === "MILL") {
+      continue;
+    }
 
     const rate = kolhu.rates[0];
 
@@ -203,6 +244,20 @@ export const compareBuyers = async (
       kolhu.latitude,
       kolhu.longitude
     );
+
+    if (
+      filters.maxDistanceKm !== undefined &&
+      distance > filters.maxDistanceKm
+    ) {
+      continue;
+    }
+
+    if (
+      filters.minPricePerQuintal !== undefined &&
+      rate.pricePerQuintal < filters.minPricePerQuintal
+    ) {
+      continue;
+    }
 
     // --------------------------------
     // Gross earning
@@ -255,6 +310,8 @@ export const compareBuyers = async (
       netAmount: Number(
         netAmount.toFixed(2)
       ),
+      farmId: farm.id,
+      farmName: farm.name,
     });
   }
 

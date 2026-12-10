@@ -206,6 +206,8 @@ export type UserWhereInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderListRelationFilter
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  reviewsWritten?: Prisma.ReviewListRelationFilter
+  reviewsReceived?: Prisma.ReviewListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -224,6 +226,8 @@ export type UserOrderByWithRelationInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderOrderByRelationAggregateInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  reviewsWritten?: Prisma.ReviewOrderByRelationAggregateInput
+  reviewsReceived?: Prisma.ReviewOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -245,6 +249,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderListRelationFilter
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  reviewsWritten?: Prisma.ReviewListRelationFilter
+  reviewsReceived?: Prisma.ReviewListRelationFilter
 }, "id" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -289,6 +295,8 @@ export type UserCreateInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -307,6 +315,8 @@ export type UserUncheckedCreateInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUpdateInput = {
@@ -325,6 +335,8 @@ export type UserUpdateInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -343,6 +355,8 @@ export type UserUncheckedUpdateInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -478,6 +492,34 @@ export type UserUpdateOneRequiredWithoutTransporterNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTransporterInput, Prisma.UserUpdateWithoutTransporterInput>, Prisma.UserUncheckedUpdateWithoutTransporterInput>
 }
 
+export type UserCreateNestedOneWithoutReviewsWrittenInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsWrittenInput, Prisma.UserUncheckedCreateWithoutReviewsWrittenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsWrittenInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsReceivedInput, Prisma.UserUncheckedCreateWithoutReviewsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReviewsWrittenNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsWrittenInput, Prisma.UserUncheckedCreateWithoutReviewsWrittenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsWrittenInput
+  upsert?: Prisma.UserUpsertWithoutReviewsWrittenInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsWrittenInput, Prisma.UserUpdateWithoutReviewsWrittenInput>, Prisma.UserUncheckedUpdateWithoutReviewsWrittenInput>
+}
+
+export type UserUpdateOneRequiredWithoutReviewsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsReceivedInput, Prisma.UserUncheckedCreateWithoutReviewsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutReviewsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsReceivedInput, Prisma.UserUpdateWithoutReviewsReceivedInput>, Prisma.UserUncheckedUpdateWithoutReviewsReceivedInput>
+}
+
 export type UserCreateNestedOneWithoutPurchaseOffersInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPurchaseOffersInput, Prisma.UserUncheckedCreateWithoutPurchaseOffersInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchaseOffersInput
@@ -549,6 +591,8 @@ export type UserCreateWithoutFarmerInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutFarmerInput = {
@@ -566,6 +610,8 @@ export type UserUncheckedCreateWithoutFarmerInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutFarmerInput = {
@@ -599,6 +645,8 @@ export type UserUpdateWithoutFarmerInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFarmerInput = {
@@ -616,6 +664,8 @@ export type UserUncheckedUpdateWithoutFarmerInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateWithoutMillInput = {
@@ -633,6 +683,8 @@ export type UserCreateWithoutMillInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutMillInput = {
@@ -650,6 +702,8 @@ export type UserUncheckedCreateWithoutMillInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutMillInput = {
@@ -683,6 +737,8 @@ export type UserUpdateWithoutMillInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMillInput = {
@@ -700,6 +756,8 @@ export type UserUncheckedUpdateWithoutMillInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateWithoutKolhuInput = {
@@ -717,6 +775,8 @@ export type UserCreateWithoutKolhuInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutKolhuInput = {
@@ -734,6 +794,8 @@ export type UserUncheckedCreateWithoutKolhuInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutKolhuInput = {
@@ -767,6 +829,8 @@ export type UserUpdateWithoutKolhuInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKolhuInput = {
@@ -784,6 +848,8 @@ export type UserUncheckedUpdateWithoutKolhuInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateWithoutTransporterInput = {
@@ -801,6 +867,8 @@ export type UserCreateWithoutTransporterInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutTransporterInput = {
@@ -818,6 +886,8 @@ export type UserUncheckedCreateWithoutTransporterInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutTransporterInput = {
@@ -851,6 +921,8 @@ export type UserUpdateWithoutTransporterInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransporterInput = {
@@ -868,6 +940,192 @@ export type UserUncheckedUpdateWithoutTransporterInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
+}
+
+export type UserCreateWithoutReviewsWrittenInput = {
+  id?: string
+  name: string
+  phone: string
+  password: string
+  role: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  farmer?: Prisma.FarmerCreateNestedOneWithoutUserInput
+  mill?: Prisma.MillCreateNestedOneWithoutUserInput
+  kolhu?: Prisma.KolhuCreateNestedOneWithoutUserInput
+  transporter?: Prisma.TransporterCreateNestedOneWithoutUserInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutBuyerUserInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
+}
+
+export type UserUncheckedCreateWithoutReviewsWrittenInput = {
+  id?: string
+  name: string
+  phone: string
+  password: string
+  role: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  farmer?: Prisma.FarmerUncheckedCreateNestedOneWithoutUserInput
+  mill?: Prisma.MillUncheckedCreateNestedOneWithoutUserInput
+  kolhu?: Prisma.KolhuUncheckedCreateNestedOneWithoutUserInput
+  transporter?: Prisma.TransporterUncheckedCreateNestedOneWithoutUserInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutBuyerUserInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
+}
+
+export type UserCreateOrConnectWithoutReviewsWrittenInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsWrittenInput, Prisma.UserUncheckedCreateWithoutReviewsWrittenInput>
+}
+
+export type UserCreateWithoutReviewsReceivedInput = {
+  id?: string
+  name: string
+  phone: string
+  password: string
+  role: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  farmer?: Prisma.FarmerCreateNestedOneWithoutUserInput
+  mill?: Prisma.MillCreateNestedOneWithoutUserInput
+  kolhu?: Prisma.KolhuCreateNestedOneWithoutUserInput
+  transporter?: Prisma.TransporterCreateNestedOneWithoutUserInput
+  purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutBuyerUserInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutReviewsReceivedInput = {
+  id?: string
+  name: string
+  phone: string
+  password: string
+  role: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  farmer?: Prisma.FarmerUncheckedCreateNestedOneWithoutUserInput
+  mill?: Prisma.MillUncheckedCreateNestedOneWithoutUserInput
+  kolhu?: Prisma.KolhuUncheckedCreateNestedOneWithoutUserInput
+  transporter?: Prisma.TransporterUncheckedCreateNestedOneWithoutUserInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutBuyerUserInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutReviewsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsReceivedInput, Prisma.UserUncheckedCreateWithoutReviewsReceivedInput>
+}
+
+export type UserUpsertWithoutReviewsWrittenInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewsWrittenInput, Prisma.UserUncheckedUpdateWithoutReviewsWrittenInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsWrittenInput, Prisma.UserUncheckedCreateWithoutReviewsWrittenInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewsWrittenInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewsWrittenInput, Prisma.UserUncheckedUpdateWithoutReviewsWrittenInput>
+}
+
+export type UserUpdateWithoutReviewsWrittenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmer?: Prisma.FarmerUpdateOneWithoutUserNestedInput
+  mill?: Prisma.MillUpdateOneWithoutUserNestedInput
+  kolhu?: Prisma.KolhuUpdateOneWithoutUserNestedInput
+  transporter?: Prisma.TransporterUpdateOneWithoutUserNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutBuyerUserNestedInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewsWrittenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmer?: Prisma.FarmerUncheckedUpdateOneWithoutUserNestedInput
+  mill?: Prisma.MillUncheckedUpdateOneWithoutUserNestedInput
+  kolhu?: Prisma.KolhuUncheckedUpdateOneWithoutUserNestedInput
+  transporter?: Prisma.TransporterUncheckedUpdateOneWithoutUserNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutBuyerUserNestedInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
+}
+
+export type UserUpsertWithoutReviewsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewsReceivedInput, Prisma.UserUncheckedUpdateWithoutReviewsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsReceivedInput, Prisma.UserUncheckedCreateWithoutReviewsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewsReceivedInput, Prisma.UserUncheckedUpdateWithoutReviewsReceivedInput>
+}
+
+export type UserUpdateWithoutReviewsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmer?: Prisma.FarmerUpdateOneWithoutUserNestedInput
+  mill?: Prisma.MillUpdateOneWithoutUserNestedInput
+  kolhu?: Prisma.KolhuUpdateOneWithoutUserNestedInput
+  transporter?: Prisma.TransporterUpdateOneWithoutUserNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutBuyerUserNestedInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmer?: Prisma.FarmerUncheckedUpdateOneWithoutUserNestedInput
+  mill?: Prisma.MillUncheckedUpdateOneWithoutUserNestedInput
+  kolhu?: Prisma.KolhuUncheckedUpdateOneWithoutUserNestedInput
+  transporter?: Prisma.TransporterUncheckedUpdateOneWithoutUserNestedInput
+  purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutBuyerUserNestedInput
+  marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
+  marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutPurchaseOffersInput = {
@@ -885,6 +1143,8 @@ export type UserCreateWithoutPurchaseOffersInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutPurchaseOffersInput = {
@@ -902,6 +1162,8 @@ export type UserUncheckedCreateWithoutPurchaseOffersInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutPurchaseOffersInput = {
@@ -935,6 +1197,8 @@ export type UserUpdateWithoutPurchaseOffersInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPurchaseOffersInput = {
@@ -952,6 +1216,8 @@ export type UserUncheckedUpdateWithoutPurchaseOffersInput = {
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateWithoutMarketplaceOrdersAsBuyerInput = {
@@ -969,6 +1235,8 @@ export type UserCreateWithoutMarketplaceOrdersAsBuyerInput = {
   purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutMarketplaceOrdersAsBuyerInput = {
@@ -986,6 +1254,8 @@ export type UserUncheckedCreateWithoutMarketplaceOrdersAsBuyerInput = {
   purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutMarketplaceOrdersAsBuyerInput = {
@@ -1019,6 +1289,8 @@ export type UserUpdateWithoutMarketplaceOrdersAsBuyerInput = {
   purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMarketplaceOrdersAsBuyerInput = {
@@ -1036,6 +1308,8 @@ export type UserUncheckedUpdateWithoutMarketplaceOrdersAsBuyerInput = {
   purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateWithoutMarketplaceAuditLogsInput = {
@@ -1053,6 +1327,8 @@ export type UserCreateWithoutMarketplaceAuditLogsInput = {
   purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutBuyerUserInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutMarketplaceAuditLogsInput = {
@@ -1070,6 +1346,8 @@ export type UserUncheckedCreateWithoutMarketplaceAuditLogsInput = {
   purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutMarketplaceAuditLogsInput = {
@@ -1103,6 +1381,8 @@ export type UserUpdateWithoutMarketplaceAuditLogsInput = {
   purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutBuyerUserNestedInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMarketplaceAuditLogsInput = {
@@ -1120,6 +1400,8 @@ export type UserUncheckedUpdateWithoutMarketplaceAuditLogsInput = {
   purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1137,6 +1419,8 @@ export type UserCreateWithoutNotificationsInput = {
   purchaseOffers?: Prisma.PurchaseOfferCreateNestedManyWithoutBuyerUserInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogCreateNestedManyWithoutActorUserInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutSubjectInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1154,6 +1438,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   purchaseOffers?: Prisma.PurchaseOfferUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedCreateNestedManyWithoutBuyerUserInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1187,6 +1473,8 @@ export type UserUpdateWithoutNotificationsInput = {
   purchaseOffers?: Prisma.PurchaseOfferUpdateManyWithoutBuyerUserNestedInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUpdateManyWithoutActorUserNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutSubjectNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1204,6 +1492,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   purchaseOffers?: Prisma.PurchaseOfferUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceOrdersAsBuyer?: Prisma.MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserNestedInput
   marketplaceAuditLogs?: Prisma.MarketplaceAuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 
@@ -1216,6 +1506,8 @@ export type UserCountOutputType = {
   marketplaceOrdersAsBuyer: number
   marketplaceAuditLogs: number
   notifications: number
+  reviewsWritten: number
+  reviewsReceived: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1223,6 +1515,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   marketplaceOrdersAsBuyer?: boolean | UserCountOutputTypeCountMarketplaceOrdersAsBuyerArgs
   marketplaceAuditLogs?: boolean | UserCountOutputTypeCountMarketplaceAuditLogsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  reviewsWritten?: boolean | UserCountOutputTypeCountReviewsWrittenArgs
+  reviewsReceived?: boolean | UserCountOutputTypeCountReviewsReceivedArgs
 }
 
 /**
@@ -1263,6 +1557,20 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewsWrittenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1280,6 +1588,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   marketplaceOrdersAsBuyer?: boolean | Prisma.User$marketplaceOrdersAsBuyerArgs<ExtArgs>
   marketplaceAuditLogs?: boolean | Prisma.User$marketplaceAuditLogsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  reviewsWritten?: boolean | Prisma.User$reviewsWrittenArgs<ExtArgs>
+  reviewsReceived?: boolean | Prisma.User$reviewsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1323,6 +1633,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   marketplaceOrdersAsBuyer?: boolean | Prisma.User$marketplaceOrdersAsBuyerArgs<ExtArgs>
   marketplaceAuditLogs?: boolean | Prisma.User$marketplaceAuditLogsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  reviewsWritten?: boolean | Prisma.User$reviewsWrittenArgs<ExtArgs>
+  reviewsReceived?: boolean | Prisma.User$reviewsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1339,6 +1651,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     marketplaceOrdersAsBuyer: Prisma.$MarketplaceOrderPayload<ExtArgs>[]
     marketplaceAuditLogs: Prisma.$MarketplaceAuditLogPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    reviewsWritten: Prisma.$ReviewPayload<ExtArgs>[]
+    reviewsReceived: Prisma.$ReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1750,6 +2064,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   marketplaceOrdersAsBuyer<T extends Prisma.User$marketplaceOrdersAsBuyerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$marketplaceOrdersAsBuyerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketplaceOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   marketplaceAuditLogs<T extends Prisma.User$marketplaceAuditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$marketplaceAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketplaceAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewsWritten<T extends Prisma.User$reviewsWrittenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsWrittenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewsReceived<T extends Prisma.User$reviewsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2348,6 +2664,54 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.reviewsWritten
+ */
+export type User$reviewsWrittenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * User.reviewsReceived
+ */
+export type User$reviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
 }
 
 /**

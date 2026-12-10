@@ -33,6 +33,7 @@ export type MarketplaceOrderAvgAggregateOutputType = {
   transportCost: runtime.Decimal | null
   farmerTransportCost: runtime.Decimal | null
   netAmount: runtime.Decimal | null
+  weighedQuantity: runtime.Decimal | null
 }
 
 export type MarketplaceOrderSumAggregateOutputType = {
@@ -42,6 +43,7 @@ export type MarketplaceOrderSumAggregateOutputType = {
   transportCost: runtime.Decimal | null
   farmerTransportCost: runtime.Decimal | null
   netAmount: runtime.Decimal | null
+  weighedQuantity: runtime.Decimal | null
 }
 
 export type MarketplaceOrderMinAggregateOutputType = {
@@ -63,6 +65,10 @@ export type MarketplaceOrderMinAggregateOutputType = {
   netAmount: runtime.Decimal | null
   deliveryStatus: $Enums.OrderDeliveryStatus | null
   paymentStatus: $Enums.OrderPaymentStatus | null
+  scheduledDeliveryAt: Date | null
+  weighedQuantity: runtime.Decimal | null
+  weighmentNotes: string | null
+  vehicleNote: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -86,6 +92,10 @@ export type MarketplaceOrderMaxAggregateOutputType = {
   netAmount: runtime.Decimal | null
   deliveryStatus: $Enums.OrderDeliveryStatus | null
   paymentStatus: $Enums.OrderPaymentStatus | null
+  scheduledDeliveryAt: Date | null
+  weighedQuantity: runtime.Decimal | null
+  weighmentNotes: string | null
+  vehicleNote: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -109,6 +119,10 @@ export type MarketplaceOrderCountAggregateOutputType = {
   netAmount: number
   deliveryStatus: number
   paymentStatus: number
+  scheduledDeliveryAt: number
+  weighedQuantity: number
+  weighmentNotes: number
+  vehicleNote: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -122,6 +136,7 @@ export type MarketplaceOrderAvgAggregateInputType = {
   transportCost?: true
   farmerTransportCost?: true
   netAmount?: true
+  weighedQuantity?: true
 }
 
 export type MarketplaceOrderSumAggregateInputType = {
@@ -131,6 +146,7 @@ export type MarketplaceOrderSumAggregateInputType = {
   transportCost?: true
   farmerTransportCost?: true
   netAmount?: true
+  weighedQuantity?: true
 }
 
 export type MarketplaceOrderMinAggregateInputType = {
@@ -152,6 +168,10 @@ export type MarketplaceOrderMinAggregateInputType = {
   netAmount?: true
   deliveryStatus?: true
   paymentStatus?: true
+  scheduledDeliveryAt?: true
+  weighedQuantity?: true
+  weighmentNotes?: true
+  vehicleNote?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -175,6 +195,10 @@ export type MarketplaceOrderMaxAggregateInputType = {
   netAmount?: true
   deliveryStatus?: true
   paymentStatus?: true
+  scheduledDeliveryAt?: true
+  weighedQuantity?: true
+  weighmentNotes?: true
+  vehicleNote?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -198,6 +222,10 @@ export type MarketplaceOrderCountAggregateInputType = {
   netAmount?: true
   deliveryStatus?: true
   paymentStatus?: true
+  scheduledDeliveryAt?: true
+  weighedQuantity?: true
+  weighmentNotes?: true
+  vehicleNote?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -308,6 +336,10 @@ export type MarketplaceOrderGroupByOutputType = {
   netAmount: runtime.Decimal
   deliveryStatus: $Enums.OrderDeliveryStatus
   paymentStatus: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt: Date | null
+  weighedQuantity: runtime.Decimal | null
+  weighmentNotes: string | null
+  vehicleNote: string | null
   createdAt: Date
   updatedAt: Date
   _count: MarketplaceOrderCountAggregateOutputType | null
@@ -354,6 +386,10 @@ export type MarketplaceOrderWhereInput = {
   netAmount?: Prisma.DecimalFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFilter<"MarketplaceOrder"> | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFilter<"MarketplaceOrder"> | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.DateTimeNullableFilter<"MarketplaceOrder"> | Date | string | null
+  weighedQuantity?: Prisma.DecimalNullableFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.StringNullableFilter<"MarketplaceOrder"> | string | null
+  vehicleNote?: Prisma.StringNullableFilter<"MarketplaceOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MarketplaceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MarketplaceOrder"> | Date | string
   listing?: Prisma.XOR<Prisma.MarketplaceListingScalarRelationFilter, Prisma.MarketplaceListingWhereInput>
@@ -362,6 +398,7 @@ export type MarketplaceOrderWhereInput = {
   buyerUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   mill?: Prisma.XOR<Prisma.MillNullableScalarRelationFilter, Prisma.MillWhereInput> | null
   kolhu?: Prisma.XOR<Prisma.KolhuNullableScalarRelationFilter, Prisma.KolhuWhereInput> | null
+  reviews?: Prisma.ReviewListRelationFilter
 }
 
 export type MarketplaceOrderOrderByWithRelationInput = {
@@ -383,6 +420,10 @@ export type MarketplaceOrderOrderByWithRelationInput = {
   netAmount?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
+  scheduledDeliveryAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrderInput | Prisma.SortOrder
+  weighmentNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  vehicleNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   listing?: Prisma.MarketplaceListingOrderByWithRelationInput
@@ -391,6 +432,7 @@ export type MarketplaceOrderOrderByWithRelationInput = {
   buyerUser?: Prisma.UserOrderByWithRelationInput
   mill?: Prisma.MillOrderByWithRelationInput
   kolhu?: Prisma.KolhuOrderByWithRelationInput
+  reviews?: Prisma.ReviewOrderByRelationAggregateInput
 }
 
 export type MarketplaceOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -415,6 +457,10 @@ export type MarketplaceOrderWhereUniqueInput = Prisma.AtLeast<{
   netAmount?: Prisma.DecimalFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFilter<"MarketplaceOrder"> | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFilter<"MarketplaceOrder"> | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.DateTimeNullableFilter<"MarketplaceOrder"> | Date | string | null
+  weighedQuantity?: Prisma.DecimalNullableFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.StringNullableFilter<"MarketplaceOrder"> | string | null
+  vehicleNote?: Prisma.StringNullableFilter<"MarketplaceOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MarketplaceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MarketplaceOrder"> | Date | string
   listing?: Prisma.XOR<Prisma.MarketplaceListingScalarRelationFilter, Prisma.MarketplaceListingWhereInput>
@@ -423,6 +469,7 @@ export type MarketplaceOrderWhereUniqueInput = Prisma.AtLeast<{
   buyerUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   mill?: Prisma.XOR<Prisma.MillNullableScalarRelationFilter, Prisma.MillWhereInput> | null
   kolhu?: Prisma.XOR<Prisma.KolhuNullableScalarRelationFilter, Prisma.KolhuWhereInput> | null
+  reviews?: Prisma.ReviewListRelationFilter
 }, "id" | "orderNumber" | "offerId">
 
 export type MarketplaceOrderOrderByWithAggregationInput = {
@@ -444,6 +491,10 @@ export type MarketplaceOrderOrderByWithAggregationInput = {
   netAmount?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
+  scheduledDeliveryAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrderInput | Prisma.SortOrder
+  weighmentNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  vehicleNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.MarketplaceOrderCountOrderByAggregateInput
@@ -475,6 +526,10 @@ export type MarketplaceOrderScalarWhereWithAggregatesInput = {
   netAmount?: Prisma.DecimalWithAggregatesFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusWithAggregatesFilter<"MarketplaceOrder"> | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusWithAggregatesFilter<"MarketplaceOrder"> | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MarketplaceOrder"> | Date | string | null
+  weighedQuantity?: Prisma.DecimalNullableWithAggregatesFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.StringNullableWithAggregatesFilter<"MarketplaceOrder"> | string | null
+  vehicleNote?: Prisma.StringNullableWithAggregatesFilter<"MarketplaceOrder"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MarketplaceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MarketplaceOrder"> | Date | string
 }
@@ -492,6 +547,10 @@ export type MarketplaceOrderCreateInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
@@ -500,6 +559,7 @@ export type MarketplaceOrderCreateInput = {
   buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
   mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
   kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateInput = {
@@ -521,8 +581,13 @@ export type MarketplaceOrderUncheckedCreateInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUpdateInput = {
@@ -538,6 +603,10 @@ export type MarketplaceOrderUpdateInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
@@ -546,6 +615,7 @@ export type MarketplaceOrderUpdateInput = {
   buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
   mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
   kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateInput = {
@@ -567,8 +637,13 @@ export type MarketplaceOrderUncheckedUpdateInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderCreateManyInput = {
@@ -590,6 +665,10 @@ export type MarketplaceOrderCreateManyInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -607,6 +686,10 @@ export type MarketplaceOrderUpdateManyMutationInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -630,6 +713,10 @@ export type MarketplaceOrderUncheckedUpdateManyInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -642,6 +729,11 @@ export type MarketplaceOrderListRelationFilter = {
 
 export type MarketplaceOrderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type MarketplaceOrderScalarRelationFilter = {
+  is?: Prisma.MarketplaceOrderWhereInput
+  isNot?: Prisma.MarketplaceOrderWhereInput
 }
 
 export type MarketplaceOrderNullableScalarRelationFilter = {
@@ -668,6 +760,10 @@ export type MarketplaceOrderCountOrderByAggregateInput = {
   netAmount?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
+  scheduledDeliveryAt?: Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrder
+  weighmentNotes?: Prisma.SortOrder
+  vehicleNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -679,6 +775,7 @@ export type MarketplaceOrderAvgOrderByAggregateInput = {
   transportCost?: Prisma.SortOrder
   farmerTransportCost?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrder
 }
 
 export type MarketplaceOrderMaxOrderByAggregateInput = {
@@ -700,6 +797,10 @@ export type MarketplaceOrderMaxOrderByAggregateInput = {
   netAmount?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
+  scheduledDeliveryAt?: Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrder
+  weighmentNotes?: Prisma.SortOrder
+  vehicleNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -723,6 +824,10 @@ export type MarketplaceOrderMinOrderByAggregateInput = {
   netAmount?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
+  scheduledDeliveryAt?: Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrder
+  weighmentNotes?: Prisma.SortOrder
+  vehicleNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -734,6 +839,7 @@ export type MarketplaceOrderSumOrderByAggregateInput = {
   transportCost?: Prisma.SortOrder
   farmerTransportCost?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  weighedQuantity?: Prisma.SortOrder
 }
 
 export type MarketplaceOrderCreateNestedManyWithoutBuyerUserInput = {
@@ -904,6 +1010,20 @@ export type MarketplaceOrderUncheckedUpdateManyWithoutKolhuNestedInput = {
   deleteMany?: Prisma.MarketplaceOrderScalarWhereInput | Prisma.MarketplaceOrderScalarWhereInput[]
 }
 
+export type MarketplaceOrderCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.MarketplaceOrderCreateWithoutReviewsInput, Prisma.MarketplaceOrderUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.MarketplaceOrderCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.MarketplaceOrderWhereUniqueInput
+}
+
+export type MarketplaceOrderUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.MarketplaceOrderCreateWithoutReviewsInput, Prisma.MarketplaceOrderUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.MarketplaceOrderCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.MarketplaceOrderUpsertWithoutReviewsInput
+  connect?: Prisma.MarketplaceOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MarketplaceOrderUpdateToOneWithWhereWithoutReviewsInput, Prisma.MarketplaceOrderUpdateWithoutReviewsInput>, Prisma.MarketplaceOrderUncheckedUpdateWithoutReviewsInput>
+}
+
 export type MarketplaceOrderCreateNestedManyWithoutListingInput = {
   create?: Prisma.XOR<Prisma.MarketplaceOrderCreateWithoutListingInput, Prisma.MarketplaceOrderUncheckedCreateWithoutListingInput> | Prisma.MarketplaceOrderCreateWithoutListingInput[] | Prisma.MarketplaceOrderUncheckedCreateWithoutListingInput[]
   connectOrCreate?: Prisma.MarketplaceOrderCreateOrConnectWithoutListingInput | Prisma.MarketplaceOrderCreateOrConnectWithoutListingInput[]
@@ -986,6 +1106,14 @@ export type EnumOrderPaymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.OrderPaymentStatus
 }
 
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type MarketplaceOrderCreateWithoutBuyerUserInput = {
   id?: string
   orderNumber: string
@@ -999,6 +1127,10 @@ export type MarketplaceOrderCreateWithoutBuyerUserInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
@@ -1006,6 +1138,7 @@ export type MarketplaceOrderCreateWithoutBuyerUserInput = {
   farmer: Prisma.FarmerCreateNestedOneWithoutMarketplaceOrdersInput
   mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
   kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateWithoutBuyerUserInput = {
@@ -1026,8 +1159,13 @@ export type MarketplaceOrderUncheckedCreateWithoutBuyerUserInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderCreateOrConnectWithoutBuyerUserInput = {
@@ -1078,6 +1216,10 @@ export type MarketplaceOrderScalarWhereInput = {
   netAmount?: Prisma.DecimalFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFilter<"MarketplaceOrder"> | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFilter<"MarketplaceOrder"> | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.DateTimeNullableFilter<"MarketplaceOrder"> | Date | string | null
+  weighedQuantity?: Prisma.DecimalNullableFilter<"MarketplaceOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.StringNullableFilter<"MarketplaceOrder"> | string | null
+  vehicleNote?: Prisma.StringNullableFilter<"MarketplaceOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MarketplaceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MarketplaceOrder"> | Date | string
 }
@@ -1095,6 +1237,10 @@ export type MarketplaceOrderCreateWithoutFarmerInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
@@ -1102,6 +1248,7 @@ export type MarketplaceOrderCreateWithoutFarmerInput = {
   buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
   mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
   kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateWithoutFarmerInput = {
@@ -1122,8 +1269,13 @@ export type MarketplaceOrderUncheckedCreateWithoutFarmerInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderCreateOrConnectWithoutFarmerInput = {
@@ -1165,6 +1317,10 @@ export type MarketplaceOrderCreateWithoutMillInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
@@ -1172,6 +1328,7 @@ export type MarketplaceOrderCreateWithoutMillInput = {
   farmer: Prisma.FarmerCreateNestedOneWithoutMarketplaceOrdersInput
   buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
   kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateWithoutMillInput = {
@@ -1192,8 +1349,13 @@ export type MarketplaceOrderUncheckedCreateWithoutMillInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderCreateOrConnectWithoutMillInput = {
@@ -1235,6 +1397,10 @@ export type MarketplaceOrderCreateWithoutKolhuInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
@@ -1242,6 +1408,7 @@ export type MarketplaceOrderCreateWithoutKolhuInput = {
   farmer: Prisma.FarmerCreateNestedOneWithoutMarketplaceOrdersInput
   buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
   mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateWithoutKolhuInput = {
@@ -1262,8 +1429,13 @@ export type MarketplaceOrderUncheckedCreateWithoutKolhuInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderCreateOrConnectWithoutKolhuInput = {
@@ -1292,6 +1464,130 @@ export type MarketplaceOrderUpdateManyWithWhereWithoutKolhuInput = {
   data: Prisma.XOR<Prisma.MarketplaceOrderUpdateManyMutationInput, Prisma.MarketplaceOrderUncheckedUpdateManyWithoutKolhuInput>
 }
 
+export type MarketplaceOrderCreateWithoutReviewsInput = {
+  id?: string
+  orderNumber: string
+  buyerType: $Enums.BuyerType
+  agreedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  agreedPricePerQuintal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportCost: runtime.Decimal | runtime.DecimalJsLike | number | string
+  farmerTransportCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportResponsibility: $Enums.TransportResponsibility
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryStatus?: $Enums.OrderDeliveryStatus
+  paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
+  offer: Prisma.PurchaseOfferCreateNestedOneWithoutOrderInput
+  farmer: Prisma.FarmerCreateNestedOneWithoutMarketplaceOrdersInput
+  buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
+  mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
+  kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+}
+
+export type MarketplaceOrderUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  orderNumber: string
+  listingId: string
+  offerId: string
+  farmerId: string
+  buyerUserId: string
+  buyerType: $Enums.BuyerType
+  millId?: string | null
+  kolhuId?: string | null
+  agreedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  agreedPricePerQuintal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportCost: runtime.Decimal | runtime.DecimalJsLike | number | string
+  farmerTransportCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportResponsibility: $Enums.TransportResponsibility
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryStatus?: $Enums.OrderDeliveryStatus
+  paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type MarketplaceOrderCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.MarketplaceOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.MarketplaceOrderCreateWithoutReviewsInput, Prisma.MarketplaceOrderUncheckedCreateWithoutReviewsInput>
+}
+
+export type MarketplaceOrderUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.MarketplaceOrderUpdateWithoutReviewsInput, Prisma.MarketplaceOrderUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.MarketplaceOrderCreateWithoutReviewsInput, Prisma.MarketplaceOrderUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.MarketplaceOrderWhereInput
+}
+
+export type MarketplaceOrderUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.MarketplaceOrderWhereInput
+  data: Prisma.XOR<Prisma.MarketplaceOrderUpdateWithoutReviewsInput, Prisma.MarketplaceOrderUncheckedUpdateWithoutReviewsInput>
+}
+
+export type MarketplaceOrderUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerType?: Prisma.EnumBuyerTypeFieldUpdateOperationsInput | $Enums.BuyerType
+  agreedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  agreedPricePerQuintal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  farmerTransportCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportResponsibility?: Prisma.EnumTransportResponsibilityFieldUpdateOperationsInput | $Enums.TransportResponsibility
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
+  paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
+  offer?: Prisma.PurchaseOfferUpdateOneRequiredWithoutOrderNestedInput
+  farmer?: Prisma.FarmerUpdateOneRequiredWithoutMarketplaceOrdersNestedInput
+  buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
+  mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
+  kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+}
+
+export type MarketplaceOrderUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
+  offerId?: Prisma.StringFieldUpdateOperationsInput | string
+  farmerId?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerType?: Prisma.EnumBuyerTypeFieldUpdateOperationsInput | $Enums.BuyerType
+  millId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kolhuId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  agreedPricePerQuintal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  farmerTransportCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transportResponsibility?: Prisma.EnumTransportResponsibilityFieldUpdateOperationsInput | $Enums.TransportResponsibility
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
+  paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type MarketplaceOrderCreateWithoutListingInput = {
   id?: string
   orderNumber: string
@@ -1305,6 +1601,10 @@ export type MarketplaceOrderCreateWithoutListingInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   offer: Prisma.PurchaseOfferCreateNestedOneWithoutOrderInput
@@ -1312,6 +1612,7 @@ export type MarketplaceOrderCreateWithoutListingInput = {
   buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
   mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
   kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateWithoutListingInput = {
@@ -1332,8 +1633,13 @@ export type MarketplaceOrderUncheckedCreateWithoutListingInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderCreateOrConnectWithoutListingInput = {
@@ -1375,6 +1681,10 @@ export type MarketplaceOrderCreateWithoutOfferInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.MarketplaceListingCreateNestedOneWithoutOrdersInput
@@ -1382,6 +1692,7 @@ export type MarketplaceOrderCreateWithoutOfferInput = {
   buyerUser: Prisma.UserCreateNestedOneWithoutMarketplaceOrdersAsBuyerInput
   mill?: Prisma.MillCreateNestedOneWithoutMarketplaceOrdersInput
   kolhu?: Prisma.KolhuCreateNestedOneWithoutMarketplaceOrdersInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderUncheckedCreateWithoutOfferInput = {
@@ -1402,8 +1713,13 @@ export type MarketplaceOrderUncheckedCreateWithoutOfferInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type MarketplaceOrderCreateOrConnectWithoutOfferInput = {
@@ -1435,6 +1751,10 @@ export type MarketplaceOrderUpdateWithoutOfferInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
@@ -1442,6 +1762,7 @@ export type MarketplaceOrderUpdateWithoutOfferInput = {
   buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
   mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
   kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateWithoutOfferInput = {
@@ -1462,8 +1783,13 @@ export type MarketplaceOrderUncheckedUpdateWithoutOfferInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderCreateManyBuyerUserInput = {
@@ -1484,6 +1810,10 @@ export type MarketplaceOrderCreateManyBuyerUserInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1501,6 +1831,10 @@ export type MarketplaceOrderUpdateWithoutBuyerUserInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
@@ -1508,6 +1842,7 @@ export type MarketplaceOrderUpdateWithoutBuyerUserInput = {
   farmer?: Prisma.FarmerUpdateOneRequiredWithoutMarketplaceOrdersNestedInput
   mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
   kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateWithoutBuyerUserInput = {
@@ -1528,8 +1863,13 @@ export type MarketplaceOrderUncheckedUpdateWithoutBuyerUserInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserInput = {
@@ -1550,6 +1890,10 @@ export type MarketplaceOrderUncheckedUpdateManyWithoutBuyerUserInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1572,6 +1916,10 @@ export type MarketplaceOrderCreateManyFarmerInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1589,6 +1937,10 @@ export type MarketplaceOrderUpdateWithoutFarmerInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
@@ -1596,6 +1948,7 @@ export type MarketplaceOrderUpdateWithoutFarmerInput = {
   buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
   mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
   kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateWithoutFarmerInput = {
@@ -1616,8 +1969,13 @@ export type MarketplaceOrderUncheckedUpdateWithoutFarmerInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateManyWithoutFarmerInput = {
@@ -1638,6 +1996,10 @@ export type MarketplaceOrderUncheckedUpdateManyWithoutFarmerInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1660,6 +2022,10 @@ export type MarketplaceOrderCreateManyMillInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1677,6 +2043,10 @@ export type MarketplaceOrderUpdateWithoutMillInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
@@ -1684,6 +2054,7 @@ export type MarketplaceOrderUpdateWithoutMillInput = {
   farmer?: Prisma.FarmerUpdateOneRequiredWithoutMarketplaceOrdersNestedInput
   buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
   kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateWithoutMillInput = {
@@ -1704,8 +2075,13 @@ export type MarketplaceOrderUncheckedUpdateWithoutMillInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateManyWithoutMillInput = {
@@ -1726,6 +2102,10 @@ export type MarketplaceOrderUncheckedUpdateManyWithoutMillInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1748,6 +2128,10 @@ export type MarketplaceOrderCreateManyKolhuInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1765,6 +2149,10 @@ export type MarketplaceOrderUpdateWithoutKolhuInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.MarketplaceListingUpdateOneRequiredWithoutOrdersNestedInput
@@ -1772,6 +2160,7 @@ export type MarketplaceOrderUpdateWithoutKolhuInput = {
   farmer?: Prisma.FarmerUpdateOneRequiredWithoutMarketplaceOrdersNestedInput
   buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
   mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateWithoutKolhuInput = {
@@ -1792,8 +2181,13 @@ export type MarketplaceOrderUncheckedUpdateWithoutKolhuInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateManyWithoutKolhuInput = {
@@ -1814,6 +2208,10 @@ export type MarketplaceOrderUncheckedUpdateManyWithoutKolhuInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1836,6 +2234,10 @@ export type MarketplaceOrderCreateManyListingInput = {
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: $Enums.OrderDeliveryStatus
   paymentStatus?: $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Date | string | null
+  weighedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: string | null
+  vehicleNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1853,6 +2255,10 @@ export type MarketplaceOrderUpdateWithoutListingInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offer?: Prisma.PurchaseOfferUpdateOneRequiredWithoutOrderNestedInput
@@ -1860,6 +2266,7 @@ export type MarketplaceOrderUpdateWithoutListingInput = {
   buyerUser?: Prisma.UserUpdateOneRequiredWithoutMarketplaceOrdersAsBuyerNestedInput
   mill?: Prisma.MillUpdateOneWithoutMarketplaceOrdersNestedInput
   kolhu?: Prisma.KolhuUpdateOneWithoutMarketplaceOrdersNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateWithoutListingInput = {
@@ -1880,8 +2287,13 @@ export type MarketplaceOrderUncheckedUpdateWithoutListingInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type MarketplaceOrderUncheckedUpdateManyWithoutListingInput = {
@@ -1902,10 +2314,43 @@ export type MarketplaceOrderUncheckedUpdateManyWithoutListingInput = {
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   deliveryStatus?: Prisma.EnumOrderDeliveryStatusFieldUpdateOperationsInput | $Enums.OrderDeliveryStatus
   paymentStatus?: Prisma.EnumOrderPaymentStatusFieldUpdateOperationsInput | $Enums.OrderPaymentStatus
+  scheduledDeliveryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weighedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weighmentNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type MarketplaceOrderCountOutputType
+ */
+
+export type MarketplaceOrderCountOutputType = {
+  reviews: number
+}
+
+export type MarketplaceOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviews?: boolean | MarketplaceOrderCountOutputTypeCountReviewsArgs
+}
+
+/**
+ * MarketplaceOrderCountOutputType without action
+ */
+export type MarketplaceOrderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MarketplaceOrderCountOutputType
+   */
+  select?: Prisma.MarketplaceOrderCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MarketplaceOrderCountOutputType without action
+ */
+export type MarketplaceOrderCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
+}
 
 
 export type MarketplaceOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1927,6 +2372,10 @@ export type MarketplaceOrderSelect<ExtArgs extends runtime.Types.Extensions.Inte
   netAmount?: boolean
   deliveryStatus?: boolean
   paymentStatus?: boolean
+  scheduledDeliveryAt?: boolean
+  weighedQuantity?: boolean
+  weighmentNotes?: boolean
+  vehicleNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.MarketplaceListingDefaultArgs<ExtArgs>
@@ -1935,6 +2384,8 @@ export type MarketplaceOrderSelect<ExtArgs extends runtime.Types.Extensions.Inte
   buyerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   mill?: boolean | Prisma.MarketplaceOrder$millArgs<ExtArgs>
   kolhu?: boolean | Prisma.MarketplaceOrder$kolhuArgs<ExtArgs>
+  reviews?: boolean | Prisma.MarketplaceOrder$reviewsArgs<ExtArgs>
+  _count?: boolean | Prisma.MarketplaceOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["marketplaceOrder"]>
 
 export type MarketplaceOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1956,6 +2407,10 @@ export type MarketplaceOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   netAmount?: boolean
   deliveryStatus?: boolean
   paymentStatus?: boolean
+  scheduledDeliveryAt?: boolean
+  weighedQuantity?: boolean
+  weighmentNotes?: boolean
+  vehicleNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.MarketplaceListingDefaultArgs<ExtArgs>
@@ -1985,6 +2440,10 @@ export type MarketplaceOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   netAmount?: boolean
   deliveryStatus?: boolean
   paymentStatus?: boolean
+  scheduledDeliveryAt?: boolean
+  weighedQuantity?: boolean
+  weighmentNotes?: boolean
+  vehicleNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.MarketplaceListingDefaultArgs<ExtArgs>
@@ -2014,11 +2473,15 @@ export type MarketplaceOrderSelectScalar = {
   netAmount?: boolean
   deliveryStatus?: boolean
   paymentStatus?: boolean
+  scheduledDeliveryAt?: boolean
+  weighedQuantity?: boolean
+  weighmentNotes?: boolean
+  vehicleNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MarketplaceOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNumber" | "listingId" | "offerId" | "farmerId" | "buyerUserId" | "buyerType" | "millId" | "kolhuId" | "agreedQuantity" | "agreedPricePerQuintal" | "grossAmount" | "transportCost" | "farmerTransportCost" | "transportResponsibility" | "netAmount" | "deliveryStatus" | "paymentStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["marketplaceOrder"]>
+export type MarketplaceOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNumber" | "listingId" | "offerId" | "farmerId" | "buyerUserId" | "buyerType" | "millId" | "kolhuId" | "agreedQuantity" | "agreedPricePerQuintal" | "grossAmount" | "transportCost" | "farmerTransportCost" | "transportResponsibility" | "netAmount" | "deliveryStatus" | "paymentStatus" | "scheduledDeliveryAt" | "weighedQuantity" | "weighmentNotes" | "vehicleNote" | "createdAt" | "updatedAt", ExtArgs["result"]["marketplaceOrder"]>
 export type MarketplaceOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listing?: boolean | Prisma.MarketplaceListingDefaultArgs<ExtArgs>
   offer?: boolean | Prisma.PurchaseOfferDefaultArgs<ExtArgs>
@@ -2026,6 +2489,8 @@ export type MarketplaceOrderInclude<ExtArgs extends runtime.Types.Extensions.Int
   buyerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   mill?: boolean | Prisma.MarketplaceOrder$millArgs<ExtArgs>
   kolhu?: boolean | Prisma.MarketplaceOrder$kolhuArgs<ExtArgs>
+  reviews?: boolean | Prisma.MarketplaceOrder$reviewsArgs<ExtArgs>
+  _count?: boolean | Prisma.MarketplaceOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MarketplaceOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listing?: boolean | Prisma.MarketplaceListingDefaultArgs<ExtArgs>
@@ -2053,6 +2518,7 @@ export type $MarketplaceOrderPayload<ExtArgs extends runtime.Types.Extensions.In
     buyerUser: Prisma.$UserPayload<ExtArgs>
     mill: Prisma.$MillPayload<ExtArgs> | null
     kolhu: Prisma.$KolhuPayload<ExtArgs> | null
+    reviews: Prisma.$ReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2073,6 +2539,10 @@ export type $MarketplaceOrderPayload<ExtArgs extends runtime.Types.Extensions.In
     netAmount: runtime.Decimal
     deliveryStatus: $Enums.OrderDeliveryStatus
     paymentStatus: $Enums.OrderPaymentStatus
+    scheduledDeliveryAt: Date | null
+    weighedQuantity: runtime.Decimal | null
+    weighmentNotes: string | null
+    vehicleNote: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["marketplaceOrder"]>
@@ -2475,6 +2945,7 @@ export interface Prisma__MarketplaceOrderClient<T, Null = never, ExtArgs extends
   buyerUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   mill<T extends Prisma.MarketplaceOrder$millArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MarketplaceOrder$millArgs<ExtArgs>>): Prisma.Prisma__MillClient<runtime.Types.Result.GetResult<Prisma.$MillPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   kolhu<T extends Prisma.MarketplaceOrder$kolhuArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MarketplaceOrder$kolhuArgs<ExtArgs>>): Prisma.Prisma__KolhuClient<runtime.Types.Result.GetResult<Prisma.$KolhuPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviews<T extends Prisma.MarketplaceOrder$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MarketplaceOrder$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2522,6 +2993,10 @@ export interface MarketplaceOrderFieldRefs {
   readonly netAmount: Prisma.FieldRef<"MarketplaceOrder", 'Decimal'>
   readonly deliveryStatus: Prisma.FieldRef<"MarketplaceOrder", 'OrderDeliveryStatus'>
   readonly paymentStatus: Prisma.FieldRef<"MarketplaceOrder", 'OrderPaymentStatus'>
+  readonly scheduledDeliveryAt: Prisma.FieldRef<"MarketplaceOrder", 'DateTime'>
+  readonly weighedQuantity: Prisma.FieldRef<"MarketplaceOrder", 'Decimal'>
+  readonly weighmentNotes: Prisma.FieldRef<"MarketplaceOrder", 'String'>
+  readonly vehicleNote: Prisma.FieldRef<"MarketplaceOrder", 'String'>
   readonly createdAt: Prisma.FieldRef<"MarketplaceOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MarketplaceOrder", 'DateTime'>
 }
@@ -2960,6 +3435,30 @@ export type MarketplaceOrder$kolhuArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.KolhuInclude<ExtArgs> | null
   where?: Prisma.KolhuWhereInput
+}
+
+/**
+ * MarketplaceOrder.reviews
+ */
+export type MarketplaceOrder$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
 }
 
 /**

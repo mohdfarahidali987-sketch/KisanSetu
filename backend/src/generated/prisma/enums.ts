@@ -129,7 +129,8 @@ export const NotificationType = {
   OFFER_ACCEPTED: 'OFFER_ACCEPTED',
   OFFER_REJECTED: 'OFFER_REJECTED',
   OFFER_WITHDRAWN: 'OFFER_WITHDRAWN',
-  ORDER_STATUS_CHANGED: 'ORDER_STATUS_CHANGED'
+  ORDER_STATUS_CHANGED: 'ORDER_STATUS_CHANGED',
+  PAYMENT_RECORDED: 'PAYMENT_RECORDED'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

@@ -21,6 +21,8 @@ import millRoutes from "./routes/mill.routes.js";
 import kolhuRoutes from "./routes/kolhu.routes.js";
 import marketplaceRoutes from "./routes/marketplace.routes.js";
 import notificationRoutes from "./routes/notification.routes.js";
+import analyticsRoutes from "./routes/analytics.routes.js";
+import insightRoutes from "./routes/insight.routes.js";
 
 export const createApp = () => {
   const app = express();
@@ -67,6 +69,8 @@ export const createApp = () => {
   app.use("/api/kolhus", kolhuRoutes);
   app.use("/api/marketplace", marketplaceRoutes);
   app.use("/api/notifications", notificationRoutes);
+  app.use("/api/analytics", analyticsRoutes);
+  app.use("/api/insights", insightRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

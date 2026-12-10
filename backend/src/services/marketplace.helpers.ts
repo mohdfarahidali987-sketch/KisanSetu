@@ -142,6 +142,24 @@ export const ORDER_INCLUDE = {
       state: true,
     },
   },
+  reviews: {
+    select: {
+      id: true,
+      authorUserId: true,
+      subjectUserId: true,
+      rating: true,
+      comment: true,
+      createdAt: true,
+      author: {
+        select: {
+          id: true,
+          name: true,
+          role: true,
+        },
+      },
+    },
+    orderBy: { createdAt: "asc" },
+  },
 } satisfies Prisma.MarketplaceOrderInclude;
 
 export const ORDER_STATUS_TRANSITIONS: Record<
@@ -483,6 +501,14 @@ export const serializeOrder = (order: OrderWithRelations) => {
     netAmount: decimalToNumber(order.netAmount),
     deliveryStatus: order.deliveryStatus,
     paymentStatus: order.paymentStatus,
+    scheduledDeliveryAt: order.scheduledDeliveryAt ?? null,
+    weighedQuantity:
+      order.weighedQuantity == null
+        ? null
+        : decimalToNumber(order.weighedQuantity),
+    weighmentNotes: order.weighmentNotes ?? null,
+    vehicleNote: order.vehicleNote ?? null,
+    reviews: order.reviews ?? [],
     createdAt: order.createdAt,
     updatedAt: order.updatedAt,
   };

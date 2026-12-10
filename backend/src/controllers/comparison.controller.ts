@@ -4,9 +4,14 @@ import { AuthRequest } from "../middleware/auth.middleware.js";
 import { prisma } from "../config/prisma.js";
 import { compareBuyers } from "../services/comparison.service.js";
 import { AppError } from "../utils/errors.js";
+import { trimmedString } from "../utils/validation.js";
 
 const comparisonSchema = z.object({
   quantity: z.number().finite().positive().max(100000),
+  farmId: trimmedString(1, 100).optional(),
+  maxDistanceKm: z.number().finite().positive().max(5000).optional(),
+  minPricePerQuintal: z.number().finite().nonnegative().max(100000).optional(),
+  buyerType: z.enum(["MILL", "KOLHU"]).optional(),
 });
 
 export const compare = async (
@@ -15,7 +20,7 @@ export const compare = async (
   next: NextFunction
 ) => {
   try {
-    const { quantity } = comparisonSchema.parse(req.body);
+    const filters = comparisonSchema.parse(req.body);
 
     const farmer = await prisma.farmer.findUnique({
       where: {
@@ -27,7 +32,7 @@ export const compare = async (
       throw new AppError("Farmer profile not found", 404);
     }
 
-    const results = await compareBuyers(farmer.id, quantity);
+    const results = await compareBuyers(farmer.id, filters);
 
     return res.status(200).json({
       success: true,

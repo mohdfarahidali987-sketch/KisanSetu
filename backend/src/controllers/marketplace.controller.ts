@@ -131,10 +131,23 @@ const updateOrderStatusSchema = z
       ])
       .optional(),
     paymentStatus: z.enum(["PENDING", "PARTIAL", "PAID", "FAILED"]).optional(),
+    scheduledDeliveryAt: validDateStringSchema.nullable().optional(),
+    weighedQuantity: z.number().finite().positive().max(1000000).optional(),
+    weighmentNotes: z.string().trim().max(500).nullable().optional(),
+    vehicleNote: z.string().trim().max(200).nullable().optional(),
   })
-  .refine((data) => data.deliveryStatus || data.paymentStatus, {
-    message: "deliveryStatus or paymentStatus is required",
-  });
+  .refine(
+    (data) =>
+      Boolean(data.deliveryStatus) ||
+      Boolean(data.paymentStatus) ||
+      data.scheduledDeliveryAt !== undefined ||
+      data.weighedQuantity !== undefined ||
+      data.weighmentNotes !== undefined ||
+      data.vehicleNote !== undefined,
+    {
+      message: "Provide a status change or delivery detail to update",
+    }
+  );
 
 export const createListing = async (
   req: AuthRequest,
@@ -454,7 +467,15 @@ export const updateOrderStatus = async (
     const order = await marketplaceService.updateOrderStatus(
       req.user!,
       orderId,
-      data
+      {
+        ...data,
+        scheduledDeliveryAt:
+          data.scheduledDeliveryAt === undefined
+            ? undefined
+            : data.scheduledDeliveryAt === null
+              ? null
+              : new Date(data.scheduledDeliveryAt),
+      }
     );
 
     return res.status(200).json({

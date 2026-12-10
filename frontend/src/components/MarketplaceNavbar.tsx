@@ -19,7 +19,12 @@ export function MarketplaceNavbar() {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [openBell, setOpenBell] = useState(false);
 
-  const user: StoredUser = JSON.parse(localStorage.getItem("user") || "{}");
+  let user: StoredUser = {};
+  try {
+    user = JSON.parse(localStorage.getItem("user") || "{}");
+  } catch {
+    localStorage.removeItem("user");
+  }
   const role = user.role || "FARMER";
 
   const dashboardPath =
@@ -27,12 +32,16 @@ export function MarketplaceNavbar() {
       ? "/mill-dashboard"
       : role === "KOLHU"
         ? "/kolhu-dashboard"
-        : "/dashboard";
+        : role === "ADMIN"
+          ? "/admin-dashboard"
+          : "/dashboard";
 
   const marketplacePath =
     role === "MILL" || role === "KOLHU"
       ? "/marketplace/buyer"
-      : "/marketplace/farmer";
+      : role === "ADMIN"
+        ? "/marketplace/orders"
+        : "/marketplace/farmer";
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -119,6 +128,14 @@ export function MarketplaceNavbar() {
             className="bg-green-800 hover:bg-green-900 px-3.5 py-2 rounded-lg text-sm font-semibold"
           >
             Orders
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/analytics")}
+            className="bg-green-800 hover:bg-green-900 px-3.5 py-2 rounded-lg text-sm font-semibold"
+          >
+            Analytics
           </button>
 
           <div className="relative">

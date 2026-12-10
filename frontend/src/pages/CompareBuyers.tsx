@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { getSugarcanePriceInsightApi, type SugarcanePriceInsight } from "../services/marketplace";
 import { getApiErrorMessage } from "../utils/error";
 
 interface Buyer {
@@ -25,6 +26,9 @@ export default function CompareBuyers() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<FilterType>("ALL");
+  const [maxDistanceKm, setMaxDistanceKm] = useState("");
+  const [minPricePerQuintal, setMinPricePerQuintal] = useState("");
+  const [priceInsight, setPriceInsight] = useState<SugarcanePriceInsight | null>(null);
 
   // =========================
   // COMPARE BUYERS
@@ -51,6 +55,8 @@ export default function CompareBuyers() {
         "/comparison",
         {
           quantity,
+          maxDistanceKm: maxDistanceKm ? Number(maxDistanceKm) : undefined,
+          minPricePerQuintal: minPricePerQuintal ? Number(minPricePerQuintal) : undefined,
         },
         {
           headers: {
@@ -68,6 +74,11 @@ export default function CompareBuyers() {
       );
 
       setBuyers(result);
+      try {
+        setPriceInsight(await getSugarcanePriceInsightApi(quantity));
+      } catch {
+        setPriceInsight(null);
+      }
     } catch (error: unknown) {
       console.error(error);
 
@@ -261,6 +272,15 @@ export default function CompareBuyers() {
 
           </div>
 
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <label className="text-sm font-medium text-gray-600">Maximum buyer distance (km)
+              <input type="number" min="1" max="5000" value={maxDistanceKm} onChange={(event) => setMaxDistanceKm(event.target.value)} className="mt-2 block w-full rounded-lg border px-4 py-3" placeholder="No distance limit" />
+            </label>
+            <label className="text-sm font-medium text-gray-600">Minimum buyer rate (₹ / quintal)
+              <input type="number" min="0" max="100000" value={minPricePerQuintal} onChange={(event) => setMinPricePerQuintal(event.target.value)} className="mt-2 block w-full rounded-lg border px-4 py-3" placeholder="No minimum rate" />
+            </label>
+          </div>
+
           {error && (
             <div className="mt-5 bg-red-50 border border-red-200 text-red-600 p-4 rounded-lg">
               ⚠️ {error}
@@ -268,6 +288,19 @@ export default function CompareBuyers() {
           )}
 
         </div>
+
+        {priceInsight && (
+          <section className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <p className="text-xs font-bold uppercase tracking-wide text-amber-800">Sugarcane price guide · {priceInsight.sampleSize.acceptedOffers} recent accepted offers</p>
+            <h2 className="mt-2 text-xl font-bold text-gray-900">
+              {priceInsight.recommendedPricePerQuintal === null
+                ? "Price guide unavailable"
+                : `₹${priceInsight.recommendedPricePerQuintal.toLocaleString("en-IN")} per quintal`}
+            </h2>
+            <p className="mt-1 text-sm text-gray-700">{priceInsight.explanation}</p>
+            {priceInsight.estimatedGrossAtGuidePrice !== null && <p className="mt-2 text-sm font-semibold text-gray-800">Guide gross for {quantity.toLocaleString("en-IN")} qtl: ₹{priceInsight.estimatedGrossAtGuidePrice.toLocaleString("en-IN")}</p>}
+          </section>
+        )}
 
         {/* ================= RESULTS ================= */}
 

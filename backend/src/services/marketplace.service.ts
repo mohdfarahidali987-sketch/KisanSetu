@@ -1173,11 +1173,22 @@ export const updateOrderStatus = async (
   input: {
     deliveryStatus?: OrderDeliveryStatus;
     paymentStatus?: OrderPaymentStatus;
+    scheduledDeliveryAt?: Date | null;
+    weighedQuantity?: number;
+    weighmentNotes?: string | null;
+    vehicleNote?: string | null;
   }
 ) => {
-  if (!input.deliveryStatus && !input.paymentStatus) {
+  if (
+    !input.deliveryStatus &&
+    !input.paymentStatus &&
+    input.scheduledDeliveryAt === undefined &&
+    input.weighedQuantity === undefined &&
+    input.weighmentNotes === undefined &&
+    input.vehicleNote === undefined
+  ) {
     throw new AppError(
-      "At least one of deliveryStatus or paymentStatus must be provided",
+      "Provide a status change or delivery detail to update",
       400
     );
   }
@@ -1197,6 +1208,14 @@ export const updateOrderStatus = async (
 
   if (!isAdmin && !isFarmerOwner && !isBuyerOwner) {
     throw new AppError("You do not have permission to update this order", 403);
+  }
+
+  if (
+    !isAdmin &&
+    !isBuyerOwner &&
+    (input.scheduledDeliveryAt !== undefined || input.vehicleNote !== undefined)
+  ) {
+    throw new AppError("Only the buyer or admin can update transport details", 403);
   }
 
   if (input.deliveryStatus) {
@@ -1241,16 +1260,41 @@ export const updateOrderStatus = async (
   }
 
   const updated = await prisma.$transaction(async (tx) => {
-    const updatedOrder = await tx.marketplaceOrder.update({
-      where: { id: orderId },
-      data: {
-        ...(input.deliveryStatus
-          ? { deliveryStatus: input.deliveryStatus }
-          : {}),
-        ...(input.paymentStatus ? { paymentStatus: input.paymentStatus } : {}),
+    const data = {
+      ...(input.deliveryStatus ? { deliveryStatus: input.deliveryStatus } : {}),
+      ...(input.paymentStatus ? { paymentStatus: input.paymentStatus } : {}),
+      ...(input.scheduledDeliveryAt !== undefined
+        ? { scheduledDeliveryAt: input.scheduledDeliveryAt }
+        : {}),
+      ...(input.weighedQuantity !== undefined
+        ? { weighedQuantity: round2(toDecimal(input.weighedQuantity)) }
+        : {}),
+      ...(input.weighmentNotes !== undefined
+        ? { weighmentNotes: input.weighmentNotes }
+        : {}),
+      ...(input.vehicleNote !== undefined ? { vehicleNote: input.vehicleNote } : {}),
+    };
+    const claimed = await tx.marketplaceOrder.updateMany({
+      where: {
+        id: orderId,
+        deliveryStatus: existing.deliveryStatus,
+        paymentStatus: existing.paymentStatus,
       },
+      data: {
+        ...data,
+      },
+    });
+    if (claimed.count !== 1) {
+      throw new AppError("Order changed while you were editing it. Refresh and try again.", 409);
+    }
+
+    const updatedOrder = await tx.marketplaceOrder.findUnique({
+      where: { id: orderId },
       include: ORDER_INCLUDE,
     });
+    if (!updatedOrder) {
+      throw new AppError("Marketplace order not found", 404);
+    }
 
     // If an un-delivered order is cancelled, restore listing quantity if listing is still active/filled
     if (
@@ -1301,9 +1345,13 @@ export const updateOrderStatus = async (
 
     await createNotification(tx, {
       userId: notifyTargetUserId,
-      type: NotificationType.ORDER_STATUS_CHANGED,
-      title: "Order Status Updated",
-      message: `Order ${existing.orderNumber} updated to delivery: ${updatedOrder.deliveryStatus}, payment: ${updatedOrder.paymentStatus}.`,
+      type: input.paymentStatus
+        ? NotificationType.PAYMENT_RECORDED
+        : NotificationType.ORDER_STATUS_CHANGED,
+      title: input.paymentStatus ? "Payment Status Updated" : "Order Status Updated",
+      message: input.paymentStatus
+        ? `Order ${existing.orderNumber} payment status is now ${updatedOrder.paymentStatus}.`
+        : `Order ${existing.orderNumber} delivery status is now ${updatedOrder.deliveryStatus}.`,
       entityType: MarketplaceEntityType.ORDER,
       entityId: orderId,
     });

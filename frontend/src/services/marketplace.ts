@@ -176,12 +176,51 @@ export const updateOrderStatusApi = async (
   payload: {
     deliveryStatus?: OrderDeliveryStatus;
     paymentStatus?: OrderPaymentStatus;
+    scheduledDeliveryAt?: string | null;
+    weighedQuantity?: number;
+    weighmentNotes?: string | null;
+    vehicleNote?: string | null;
   }
 ) => {
   const res = await api.patch<{ data: MarketplaceOrder }>(
     `/marketplace/orders/${orderId}/status`,
     payload
   );
+  return res.data.data;
+};
+
+export const createOrderReviewApi = async (
+  orderId: string,
+  payload: { rating: number; comment?: string }
+) => {
+  const res = await api.post<{ data: MarketplaceOrder["reviews"][number] }>(
+    `/marketplace/orders/${orderId}/reviews`,
+    payload
+  );
+  return res.data.data;
+};
+
+export const getDashboardSummaryApi = async () => {
+  const res = await api.get<{ data: Record<string, unknown> }>("/analytics/summary");
+  return res.data.data;
+};
+
+export interface SugarcanePriceInsight {
+  crop: string;
+  quantity: number;
+  sampleSize: { millRates: number; kolhuRates: number; acceptedOffers: number };
+  publishedRateMedian: number | null;
+  acceptedOfferMedian: number | null;
+  recommendedPricePerQuintal: number | null;
+  estimatedGrossAtGuidePrice: number | null;
+  basis: "accepted_offers" | "published_rates" | "insufficient_data";
+  explanation: string;
+}
+
+export const getSugarcanePriceInsightApi = async (quantity: number) => {
+  const res = await api.get<{ data: SugarcanePriceInsight }>("/insights/price", {
+    params: { quantity },
+  });
   return res.data.data;
 };
 

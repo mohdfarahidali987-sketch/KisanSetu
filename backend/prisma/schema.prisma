@@ -41,6 +41,8 @@ model User {
   marketplaceOrdersAsBuyer MarketplaceOrder[]
   marketplaceAuditLogs     MarketplaceAuditLog[]
   notifications            Notification[]
+  reviewsWritten           Review[] @relation("ReviewAuthor")
+  reviewsReceived          Review[] @relation("ReviewSubject")
 }
 
 model Farmer {
@@ -293,6 +295,27 @@ enum NotificationType {
   OFFER_REJECTED
   OFFER_WITHDRAWN
   ORDER_STATUS_CHANGED
+  PAYMENT_RECORDED
+}
+
+model Review {
+  id            String   @id @default(cuid())
+  orderId       String
+  order         MarketplaceOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  authorUserId  String
+  author        User     @relation("ReviewAuthor", fields: [authorUserId], references: [id], onDelete: Restrict)
+  subjectUserId String
+  subject       User     @relation("ReviewSubject", fields: [subjectUserId], references: [id], onDelete: Restrict)
+
+  rating        Int
+  comment       String?
+
+  createdAt     DateTime @default(now())
+
+  @@unique([orderId, authorUserId])
+  @@index([subjectUserId, createdAt])
+  @@index([orderId])
 }
 
 model MarketplaceListing {
@@ -386,6 +409,13 @@ model MarketplaceOrder {
 
   deliveryStatus          OrderDeliveryStatus     @default(CONFIRMED)
   paymentStatus           OrderPaymentStatus      @default(PENDING)
+
+  scheduledDeliveryAt     DateTime?
+  weighedQuantity         Decimal?                @db.Decimal(12, 2)
+  weighmentNotes          String?
+  vehicleNote             String?
+
+  reviews                 Review[]
 
   createdAt               DateTime                @default(now())
   updatedAt               DateTime                @updatedAt
